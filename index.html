@@ -27,8 +27,7 @@
     --accent-light: #e8f2eb;
     --accent-mid: #4a8c60;
     --danger: #c0392b;
-    --warn: #e67e22;
-    --warn-light: #fef3e8;
+    --danger-light: #fdecea;
     --mono: 'DM Mono', monospace;
     --sans: 'Noto Sans JP', sans-serif;
   }
@@ -48,25 +47,10 @@
     margin-bottom: 2.5rem;
   }
 
-  .app-header h1 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--text);
-  }
+  .app-header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; }
+  .app-header p  { font-size: 0.875rem; color: var(--text2); margin-top: 0.375rem; }
 
-  .app-header p {
-    font-size: 0.875rem;
-    color: var(--text2);
-    margin-top: 0.375rem;
-  }
-
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-    display: grid;
-    gap: 1.5rem;
-  }
+  .container { max-width: 860px; margin: 0 auto; display: grid; gap: 1.5rem; }
 
   .card {
     background: var(--surface);
@@ -84,22 +68,11 @@
     margin-bottom: 1.25rem;
   }
 
-  /* Project Info */
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
+  /* Grid */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
-  .field label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--text2);
-    margin-bottom: 0.375rem;
-  }
-
-  .field input, .field textarea {
+  .field label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text2); margin-bottom: 0.375rem; }
+  .field input, .field select, .field textarea {
     width: 100%;
     padding: 0.625rem 0.875rem;
     border: 1px solid var(--border);
@@ -111,20 +84,12 @@
     transition: border-color 0.15s;
     outline: none;
   }
+  .field input:focus, .field select:focus { border-color: var(--accent-mid); background: var(--surface); }
 
-  .field input:focus, .field textarea:focus {
-    border-color: var(--accent-mid);
-    background: var(--surface);
-  }
-
-  .field input[type="number"] {
-    font-family: var(--mono);
-  }
-
-  /* Add entry */
+  /* Add row */
   .add-row {
     display: grid;
-    grid-template-columns: 140px 1fr 90px 90px auto;
+    grid-template-columns: 140px 1fr 110px 110px auto;
     gap: 0.75rem;
     align-items: end;
     margin-bottom: 1rem;
@@ -141,43 +106,25 @@
     transition: all 0.15s;
   }
 
-  .btn-primary {
-    background: var(--accent);
-    color: #fff;
-  }
-
-  .btn-primary:hover { background: #244830; }
-
   .btn-add {
     background: var(--accent);
     color: #fff;
-    padding: 0.625rem 1rem;
-    border-radius: 8px;
     border: none;
+    border-radius: 8px;
     font-size: 1.25rem;
     cursor: pointer;
-    line-height: 1;
-    transition: background 0.15s;
     height: 38px;
     width: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background 0.15s;
   }
-
   .btn-add:hover { background: #244830; }
 
   /* Table */
-  .table-wrap {
-    overflow-x: auto;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.875rem;
-  }
-
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
   thead th {
     padding: 0.5rem 0.75rem;
     text-align: left;
@@ -188,49 +135,28 @@
     color: var(--text3);
     border-bottom: 1px solid var(--border);
   }
-
-  tbody tr {
-    border-bottom: 1px solid var(--border);
-    transition: background 0.1s;
-  }
-
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
   tbody tr:hover { background: var(--surface2); }
-
-  tbody td {
-    padding: 0.75rem;
-    color: var(--text);
-    vertical-align: middle;
-  }
-
-  .td-date { font-family: var(--mono); font-size: 0.8rem; color: var(--text2); }
-  .td-task { font-weight: 500; }
+  tbody td { padding: 0.75rem; color: var(--text); vertical-align: middle; }
+  .td-date  { font-family: var(--mono); font-size: 0.8rem; color: var(--text2); }
+  .td-task  { font-weight: 500; }
   .td-hours { font-family: var(--mono); font-weight: 500; text-align: right; }
-  .td-note { font-size: 0.8rem; color: var(--text2); }
+  .td-note  { font-size: 0.8rem; color: var(--text2); }
+  .td-amount { font-family: var(--mono); font-weight: 500; text-align: right; color: var(--danger); }
 
   .btn-del {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--text3);
-    font-size: 1.1rem;
-    padding: 4px;
-    border-radius: 4px;
-    transition: color 0.15s, background 0.15s;
+    background: none; border: none; cursor: pointer;
+    color: var(--text3); font-size: 1.1rem; padding: 4px;
+    border-radius: 4px; transition: color 0.15s, background 0.15s;
   }
+  .btn-del:hover { color: var(--danger); background: var(--danger-light); }
 
-  .btn-del:hover { color: var(--danger); background: #fdecea; }
-
-  .empty-state {
-    text-align: center;
-    padding: 2.5rem;
-    color: var(--text3);
-    font-size: 0.875rem;
-  }
+  .empty-state { text-align: center; padding: 2.5rem; color: var(--text3); font-size: 0.875rem; }
 
   /* Summary */
   .summary-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
     margin-bottom: 1.25rem;
   }
@@ -241,52 +167,18 @@
     border-radius: 8px;
     padding: 1rem;
   }
+  .summary-card.green  { background: var(--accent-light); border-color: #a8cdb5; }
+  .summary-card.red    { background: #fef0ef; border-color: #e8b4b8; }
 
-  .summary-card.highlight {
-    background: var(--accent-light);
-    border-color: #a8cdb5;
-  }
+  .summary-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); margin-bottom: 0.375rem; }
+  .summary-value { font-family: var(--mono); font-size: 1.4rem; font-weight: 500; }
+  .summary-unit  { font-size: 0.8rem; color: var(--text2); margin-top: 0.125rem; }
+  .summary-card.green .summary-value { color: var(--accent); }
+  .summary-card.red   .summary-value { color: var(--danger); }
 
-  .summary-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text2);
-    margin-bottom: 0.375rem;
-  }
-
-  .summary-value {
-    font-family: var(--mono);
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--text);
-  }
-
-  .summary-card.highlight .summary-value {
-    color: var(--accent);
-  }
-
-  .summary-unit {
-    font-size: 0.8rem;
-    color: var(--text2);
-    margin-top: 0.125rem;
-  }
-
-  /* Payment input */
-  .payment-row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .payment-row label {
-    font-size: 0.875rem;
-    font-weight: 500;
-    white-space: nowrap;
-    color: var(--text2);
-  }
-
+  /* Payment */
+  .payment-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .payment-row label { font-size: 0.875rem; font-weight: 500; white-space: nowrap; color: var(--text2); }
   .payment-row input {
     max-width: 180px;
     padding: 0.625rem 0.875rem;
@@ -299,11 +191,7 @@
     outline: none;
     transition: border-color 0.15s;
   }
-
-  .payment-row input:focus {
-    border-color: var(--accent-mid);
-    background: var(--surface);
-  }
+  .payment-row input:focus { border-color: var(--accent-mid); background: var(--surface); }
 
   .hourly-result {
     font-family: var(--mono);
@@ -327,267 +215,122 @@
     background: var(--surface2);
     position: relative;
   }
+  .image-upload-area:hover { border-color: var(--accent-mid); background: var(--accent-light); }
+  .image-upload-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-icon  { font-size: 2rem; margin-bottom: 0.5rem; }
+  .upload-text  { font-size: 0.875rem; color: var(--text2); }
+  .upload-hint  { font-size: 0.75rem; color: var(--text3); margin-top: 0.25rem; }
 
-  .image-upload-area:hover {
-    border-color: var(--accent-mid);
-    background: var(--accent-light);
-  }
-
-  .image-upload-area input[type="file"] {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-    width: 100%;
-    height: 100%;
-  }
-
-  .upload-icon { font-size: 2rem; margin-bottom: 0.5rem; }
-  .upload-text { font-size: 0.875rem; color: var(--text2); }
-  .upload-hint { font-size: 0.75rem; color: var(--text3); margin-top: 0.25rem; }
-
-  .preview-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 0.75rem;
-    margin-top: 1rem;
-  }
-
-  .preview-item {
-    position: relative;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    aspect-ratio: 4/3;
-  }
-
-  .preview-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
+  .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+  .preview-item { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4/3; }
+  .preview-item img { width: 100%; height: 100%; object-fit: cover; }
   .preview-remove {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    background: rgba(0,0,0,0.6);
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    width: 22px;
-    height: 22px;
-    cursor: pointer;
-    font-size: 0.8rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
+    position: absolute; top: 4px; right: 4px;
+    background: rgba(0,0,0,0.6); color: #fff; border: none;
+    border-radius: 50%; width: 22px; height: 22px; cursor: pointer;
+    font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
   }
 
   /* Actions */
-  .actions {
-    display: flex;
-    gap: 0.75rem;
-    justify-content: flex-end;
-  }
-
-  .btn-outline {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-
+  .actions { display: flex; gap: 0.75rem; justify-content: flex-end; align-items: center; }
+  .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
   .btn-outline:hover { background: var(--surface2); }
-
-  .btn-pdf {
-    background: var(--accent);
-    color: #fff;
-    padding: 0.75rem 1.75rem;
-    font-size: 0.95rem;
-  }
-
+  .btn-pdf { background: var(--accent); color: #fff; padding: 0.75rem 1.75rem; font-size: 0.95rem; }
   .btn-pdf:hover { background: #244830; }
 
   /* ===== MOBILE ===== */
   @media (max-width: 600px) {
     body { padding: 1rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
-
     .app-header h1 { font-size: 1.3rem; }
-
     .info-grid { grid-template-columns: 1fr; }
-
-    .add-row {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto auto;
-    }
+    .add-row { grid-template-columns: 1fr 1fr; }
     .add-row > .field:nth-child(1) { grid-column: 1; }
     .add-row > .field:nth-child(2) { grid-column: 1 / -1; }
     .add-row > .field:nth-child(3) { grid-column: 1; }
     .add-row > .field:nth-child(4) { grid-column: 1 / -1; }
-    .add-row > .field:nth-child(5) { grid-column: 2; display:flex; align-items:flex-end; justify-content:flex-end; }
-
-    .btn-add { width: 100%; border-radius: 8px; font-size: 1rem; }
-
+    .add-row > .field:nth-child(5) { grid-column: 2; display: flex; align-items: flex-end; justify-content: flex-end; }
     .summary-grid { grid-template-columns: 1fr 1fr; }
-
     .actions { flex-wrap: wrap; gap: 0.5rem; }
-    .actions .btn { flex: 1 1 40%; font-size: 0.8rem; padding: 0.6rem 0.5rem; text-align:center; }
+    .actions .btn { flex: 1 1 40%; font-size: 0.8rem; padding: 0.6rem 0.5rem; text-align: center; }
     #save-status { width: 100%; text-align: center; margin-right: 0; }
-
-    .field input, .field select, .field textarea {
-      font-size: 16px; /* iOSズーム防止 */
-    }
-
+    .field input, .field select { font-size: 16px; }
     table { font-size: 0.78rem; }
     thead th, tbody td { padding: 0.5rem 0.4rem; }
-
-    .payment-row { flex-wrap: wrap; gap: 0.5rem; }
     .payment-row input { max-width: 100%; width: 100%; }
     .hourly-result { width: 100%; text-align: center; }
   }
 
-  /* ===== LANG SWITCHER ===== */
-  .lang-bar {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 0.75rem 1rem 0;
-    background: var(--bg);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-
-  .lang-btn {
-    padding: 4px 10px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: var(--surface);
-    color: var(--text2);
-    font-size: 0.78rem;
-    font-family: var(--sans);
-    cursor: pointer;
-    transition: all 0.15s;
-    white-space: nowrap;
-  }
-
-  .lang-btn:hover { background: var(--surface2); color: var(--text); }
-  .lang-btn.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-
-  /* ===== PRINT STYLES ===== */
+  /* ===== PRINT ===== */
   @media print {
-    body {
-      background: #fff;
-      padding: 0;
-      font-size: 11pt;
-    }
-
+    body { background: #fff; padding: 0; font-size: 11pt; }
     .no-print { display: none !important; }
-
     .container { max-width: 100%; gap: 1rem; }
-
-    .card {
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      padding: 1rem;
-      page-break-inside: avoid;
-    }
-
+    .card { border: 1px solid #ccc; border-radius: 4px; padding: 1rem; page-break-inside: avoid; }
     .add-row, .actions, .image-upload-area { display: none; }
-
-    .summary-grid { grid-template-columns: repeat(4, 1fr); }
-
+    .summary-grid { grid-template-columns: repeat(3, 1fr); }
     .summary-card { border: 1px solid #ccc; }
-
-    .pdf-title {
-      text-align: center;
-      font-size: 18pt;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .pdf-meta {
-      text-align: center;
-      font-size: 10pt;
-      color: #666;
-      margin-bottom: 1rem;
-    }
-
-    .preview-grid {
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    }
-
+    .pdf-title { text-align: center; font-size: 18pt; font-weight: 700; margin-bottom: 0.5rem; }
+    .pdf-meta  { text-align: center; font-size: 10pt; color: #666; margin-bottom: 1rem; }
+    .preview-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
     .preview-remove { display: none; }
-
-    .print-images-section { page-break-before: auto; }
   }
 </style>
 </head>
 <body>
 
-<div class="lang-bar no-print" id="lang-bar"></div>
-
 <div class="app-header no-print">
-  <h1>⏱ <span data-i18n="appTitle">作業時間トラッカー</span></h1>
-  <p data-i18n="appSubtitle">作業ログを記録して、時給計算・PDF出力まで</p>
+  <h1>⏱ 作業時間トラッカー</h1>
+  <p>作業ログを記録して、時給計算・PDF出力まで</p>
 </div>
 
-<!-- PDF用タイトル（印刷時のみ表示） -->
 <div style="display:none" class="pdf-title" id="pdf-title-block"></div>
-<div style="display:none" class="pdf-meta" id="pdf-meta-block"></div>
+<div style="display:none" class="pdf-meta"  id="pdf-meta-block"></div>
 
 <div class="container">
 
   <!-- プロジェクト情報 -->
   <div class="card">
-    <div class="card-title" data-i18n="cardProject">プロジェクト情報</div>
+    <div class="card-title">プロジェクト情報</div>
     <div class="info-grid">
       <div class="field">
-        <label data-i18n="labelProjectName">プロジェクト名 / クライアント名</label>
+        <label>プロジェクト名 / クライアント名</label>
         <input type="text" id="project-name" placeholder="例：〇〇サイトリニューアル">
       </div>
       <div class="field">
-        <label data-i18n="labelAuthor">担当者名</label>
+        <label>担当者名</label>
         <input type="text" id="author-name" placeholder="例：山田 太郎">
       </div>
       <div class="field">
-        <label data-i18n="labelPeriod">期間</label>
+        <label>期間</label>
         <input type="text" id="period" placeholder="例：2024年1月〜3月">
       </div>
       <div class="field">
-        <label data-i18n="labelNote">備考</label>
+        <label>備考</label>
         <input type="text" id="note-project" placeholder="例：固定報酬プロジェクト">
       </div>
     </div>
   </div>
 
-  <!-- 作業ログ追加 -->
+  <!-- 作業ログ -->
   <div class="card">
-    <div class="card-title" data-i18n="cardLog">作業ログ</div>
-
+    <div class="card-title">作業ログ</div>
     <div class="add-row no-print">
       <div class="field">
-        <label data-i18n="labelDate">作業日</label>
+        <label>作業日</label>
         <input type="date" id="entry-date">
       </div>
       <div class="field">
-        <label data-i18n="labelTask">作業内容</label>
+        <label>作業内容</label>
         <input type="text" id="entry-task" placeholder="例：デザイン修正">
       </div>
       <div class="field">
-        <label data-i18n="labelHours">作業時間</label>
-        <select id="entry-hours" style="font-family:var(--mono); width:100%; padding:0.625rem 0.875rem; border:1px solid var(--border); border-radius:8px; background:var(--surface2); color:var(--text); font-size:0.9rem; outline:none; cursor:pointer;">
+        <label>作業時間</label>
+        <select id="entry-hours" style="font-family:var(--mono);cursor:pointer;">
           <option value="">選択...</option>
         </select>
       </div>
       <div class="field">
-        <label data-i18n="labelMemo">メモ</label>
+        <label>メモ</label>
         <input type="text" id="entry-note" placeholder="任意">
       </div>
       <div class="field">
@@ -595,46 +338,42 @@
         <button class="btn-add" onclick="addEntry()" title="追加">＋</button>
       </div>
     </div>
-
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th style="width:110px" data-i18n="thDate">日付</th>
-            <th data-i18n="thTask">作業内容</th>
-            <th style="width:100px;text-align:right" data-i18n="thHours">時間</th>
-            <th data-i18n="thMemo">メモ</th>
+            <th style="width:110px">日付</th>
+            <th>作業内容</th>
+            <th style="width:110px;text-align:right">時間</th>
+            <th>メモ</th>
             <th class="no-print" style="width:40px"></th>
           </tr>
         </thead>
         <tbody id="log-body">
-          <tr id="empty-row">
-            <td colspan="5" class="empty-state">作業ログがありません。上のフォームから追加してください。</td>
-          </tr>
+          <tr id="empty-row"><td colspan="5" class="empty-state">作業ログがありません。上のフォームから追加してください。</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <!-- 経費ログ -->
+  <!-- 経費・材料費 -->
   <div class="card">
-    <div class="card-title" data-i18n="cardExpense">経費・材料費</div>
-
-    <div class="add-row no-print" id="expense-add-row">
+    <div class="card-title">経費・材料費</div>
+    <div class="add-row no-print">
       <div class="field">
-        <label data-i18n="labelExpenseDate">日付</label>
+        <label>日付</label>
         <input type="date" id="expense-date">
       </div>
       <div class="field">
-        <label data-i18n="labelExpenseName">項目名</label>
+        <label>項目名</label>
         <input type="text" id="expense-name" placeholder="例：材料費">
       </div>
       <div class="field">
-        <label data-i18n="labelExpenseAmount">金額 (円)</label>
-        <input type="number" id="expense-amount" min="0" placeholder="3000" style="font-family:var(--mono)">
+        <label>金額 (円)</label>
+        <input type="number" id="expense-amount" min="0" placeholder="3000" style="font-family:var(--mono);">
       </div>
       <div class="field">
-        <label data-i18n="labelMemo">メモ</label>
+        <label>メモ</label>
         <input type="text" id="expense-note" placeholder="任意">
       </div>
       <div class="field">
@@ -642,22 +381,19 @@
         <button class="btn-add" onclick="addExpense()" title="追加">＋</button>
       </div>
     </div>
-
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th style="width:110px" data-i18n="thDate">日付</th>
-            <th data-i18n="thExpenseName">項目名</th>
-            <th style="width:110px;text-align:right" data-i18n="thExpenseAmount">金額</th>
-            <th data-i18n="thMemo">メモ</th>
+            <th style="width:110px">日付</th>
+            <th>項目名</th>
+            <th style="width:110px;text-align:right">金額</th>
+            <th>メモ</th>
             <th class="no-print" style="width:40px"></th>
           </tr>
         </thead>
         <tbody id="expense-body">
-          <tr id="expense-empty-row">
-            <td colspan="5" class="empty-state" data-i18n="emptyExpense">経費・材料費がありません。上のフォームから追加してください。</td>
-          </tr>
+          <tr id="expense-empty-row"><td colspan="5" class="empty-state">経費・材料費がありません。上のフォームから追加してください。</td></tr>
         </tbody>
       </table>
     </div>
@@ -665,427 +401,150 @@
 
   <!-- 集計・時給計算 -->
   <div class="card">
-    <div class="card-title" data-i18n="cardSummary">集計 &amp; 時給計算</div>
-
-    <div class="summary-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card-title">集計 &amp; 時給計算</div>
+    <div class="summary-grid">
       <div class="summary-card">
-        <div class="summary-label" data-i18n="labelCount">作業件数</div>
+        <div class="summary-label">作業件数</div>
         <div class="summary-value" id="stat-count">0</div>
-        <div class="summary-unit" data-i18n="unitCount">件</div>
+        <div class="summary-unit">件</div>
       </div>
-      <div class="summary-card highlight">
-        <div class="summary-label" data-i18n="labelTotalHours">合計作業時間</div>
+      <div class="summary-card green">
+        <div class="summary-label">合計作業時間</div>
         <div class="summary-value" id="stat-hours">0.00</div>
-        <div class="summary-unit">時間 <span id="stat-hours-hhmm" style="font-family:var(--mono);font-size:0.85rem;color:var(--accent-mid)"></span></div>
+        <div class="summary-unit">時間　<span id="stat-hours-hhmm" style="font-family:var(--mono);font-size:0.85rem;color:var(--accent-mid)"></span></div>
       </div>
       <div class="summary-card">
-        <div class="summary-label" data-i18n="labelPayment">報酬・代金合計</div>
+        <div class="summary-label">報酬・代金合計</div>
         <div class="summary-value" id="stat-payment">—</div>
-        <div class="summary-unit" data-i18n="unitCurrency">円</div>
+        <div class="summary-unit">円</div>
       </div>
-      <div class="summary-card" style="border-color:#e8b4b8">
-        <div class="summary-label" data-i18n="labelTotalExpense">経費合計</div>
-        <div class="summary-value" id="stat-expense" style="color:#c0392b">—</div>
-        <div class="summary-unit" data-i18n="unitCurrency">円</div>
+      <div class="summary-card red">
+        <div class="summary-label">経費合計</div>
+        <div class="summary-value" id="stat-expense">—</div>
+        <div class="summary-unit">円</div>
       </div>
-      <div class="summary-card" style="border-color:#a8cdb5">
-        <div class="summary-label" data-i18n="labelNetIncome">差引支給額</div>
-        <div class="summary-value" id="stat-net" style="color:var(--accent)">—</div>
-        <div class="summary-unit" data-i18n="unitCurrency">円</div>
+      <div class="summary-card green">
+        <div class="summary-label">差引支給額</div>
+        <div class="summary-value" id="stat-net">—</div>
+        <div class="summary-unit">円</div>
       </div>
-      <div class="summary-card highlight">
-        <div class="summary-label" data-i18n="labelHourly">時給換算</div>
+      <div class="summary-card green">
+        <div class="summary-label">時給換算</div>
         <div class="summary-value" id="stat-hourly">—</div>
-        <div class="summary-unit" id="stat-hourly-unit">円/時</div>
+        <div class="summary-unit">円/時</div>
       </div>
     </div>
-
-    <div class="payment-row no-print" style="flex-wrap:wrap;gap:0.75rem;margin-top:1rem;">
-      <label data-i18n="labelPaymentInput">報酬・代金 (円)：</label>
+    <div class="payment-row no-print">
+      <label>報酬・代金 (円)：</label>
       <input type="number" id="payment-amount" placeholder="150000" min="0" oninput="calcHourly()">
       <span class="hourly-result" id="hourly-display">時給: — 円/時</span>
     </div>
   </div>
 
   <!-- 完成品画像 -->
-  <div class="card print-images-section">
-    <div class="card-title" data-i18n="cardImages">完成品・成果物</div>
-
+  <div class="card">
+    <div class="card-title">完成品・成果物</div>
     <div class="image-upload-area no-print" id="drop-area">
       <input type="file" accept="image/*" multiple onchange="handleImages(this.files)">
       <div class="upload-icon">📸</div>
-      <div class="upload-text" data-i18n="uploadText">クリックまたはドラッグ&amp;ドロップで画像を追加</div>
-      <div class="upload-hint" data-i18n="uploadHint">PNG / JPG / GIF など（複数可）</div>
+      <div class="upload-text">クリックまたはドラッグ&amp;ドロップで画像を追加</div>
+      <div class="upload-hint">PNG / JPG / GIF など（複数可）</div>
     </div>
-
     <div class="preview-grid" id="preview-grid"></div>
   </div>
 
   <!-- 操作ボタン -->
   <div class="actions no-print">
     <span id="save-status" style="font-size:0.8rem;color:var(--text3);margin-right:auto;align-self:center;"></span>
-    <button class="btn btn-outline" onclick="clearAll()" data-i18n="btnReset">🗑 リセット</button>
-    <label class="btn btn-outline" style="cursor:pointer;" title="保存済みファイルを開く" id="btn-open-label">
-      <span data-i18n="btnOpen">📂 開く</span>
+    <button class="btn btn-outline" onclick="clearAll()">🗑 リセット</button>
+    <label class="btn btn-outline" style="cursor:pointer;">
+      📂 開く
       <input type="file" accept=".json" style="display:none" onchange="loadFromFile(this)">
     </label>
-    <button class="btn btn-outline" onclick="saveToFile()" data-i18n="btnSave">💾 名前を付けて保存</button>
-    <button class="btn btn-pdf" onclick="exportPDF()" data-i18n="btnPDF">📄 PDF出力</button>
+    <button class="btn btn-outline" onclick="saveToFile()">💾 名前を付けて保存</button>
+    <button class="btn btn-pdf" onclick="exportPDF()">📄 PDF出力</button>
   </div>
 
 </div>
 
 <script>
+// ─────────────────────────────────────────────
+//  データ
+// ─────────────────────────────────────────────
+let entries  = [];
+let expenses = [];
+let images   = [];
 
-// ══════════════════════════════════════════════
-//  i18n – 9言語対応
-// ══════════════════════════════════════════════
-const LANGS = [
-  { code:'ja', label:'日本語' },
-  { code:'en', label:'English' },
-  { code:'zh', label:'中文（简）' },
-  { code:'zh-TW', label:'中文（繁）' },
-  { code:'ko', label:'한국어' },
-  { code:'es', label:'Español' },
-  { code:'fr', label:'Français' },
-  { code:'pt', label:'Português' },
-  { code:'de', label:'Deutsch' },
-];
+// ─────────────────────────────────────────────
+//  ユーティリティ
+// ─────────────────────────────────────────────
+function today() { return new Date().toISOString().split('T')[0]; }
 
-const TRANSLATIONS = {
-  ja: {
-    appTitle:'作業時間トラッカー', appSubtitle:'作業ログを記録して、時給計算・PDF出力まで',
-    cardProject:'プロジェクト情報', labelProjectName:'プロジェクト名 / クライアント名',
-    labelAuthor:'担当者名', labelPeriod:'期間', labelNote:'備考',
-    cardLog:'作業ログ', labelDate:'作業日', labelTask:'作業内容',
-    labelHours:'作業時間', labelMemo:'メモ',
-    thDate:'日付', thTask:'作業内容', thHours:'時間', thMemo:'メモ',
-    emptyLog:'作業ログがありません。上のフォームから追加してください。',
-    cardSummary:'集計 & 時給計算', labelCount:'作業件数', unitCount:'件',
-    labelTotalHours:'合計作業時間', labelPayment:'報酬・代金合計', labelHourly:'時給換算',
-    paymentLabel:'報酬・代金', paymentUnit:'円', hourlyUnit:'円/時',
-    hourlyPrefix:'時給:', hourlyPlaceholder:'— 円/時',
-    cardImages:'完成品・成果物',
-    uploadText:'クリックまたはドラッグ＆ドロップで画像を追加',
-    uploadHint:'PNG / JPG / GIF など（複数可）',
-    btnReset:'🗑 リセット', btnOpen:'📂 開く', btnSave:'💾 名前を付けて保存', btnPDF:'📄 PDF出力',
-    confirmReset:'すべてのデータをリセットしますか？
-保存データも削除されます。',
-    promptFilename:'ファイル名を入力してください（.jsonは自動付与）',
-    defaultFilename:'作業記録',
-    confirmLoad:'を読み込みます。現在のデータは上書きされます。よろしいですか？',
-    savedAt:'自動保存済', restoredFrom:'前回の保存データを復元しました',
-    savedFile:'を保存しました', loadedFile:'を読み込みました',
-    savedAtLabel:'保存日時：',
-    alertInput:'日付・作業内容・時間を選択してください。',
-    selectTime:'選択...',
-    cardExpense:'経費・材料費', labelExpenseDate:'日付', labelExpenseName:'項目名', labelExpenseAmount:'金額 (円)', thExpenseName:'項目名', thExpenseAmount:'金額', emptyExpense:'経費・材料費がありません。上のフォームから追加してください。', labelTotalExpense:'経費合計', labelNetIncome:'差引支給額', unitCurrency:'円', labelPaymentInput:'報酬・代金 (円)：', alertExpenseInput:'日付・項目名・金額を入力してください。',
-  },
-  en: {
-    appTitle:'Work Time Tracker', appSubtitle:'Log work hours, calculate hourly rate & export PDF',
-    cardProject:'Project Info', labelProjectName:'Project / Client Name',
-    labelAuthor:'Your Name', labelPeriod:'Period', labelNote:'Notes',
-    cardLog:'Work Log', labelDate:'Date', labelTask:'Task',
-    labelHours:'Duration', labelMemo:'Memo',
-    thDate:'Date', thTask:'Task', thHours:'Hours', thMemo:'Memo',
-    emptyLog:'No entries yet. Add one using the form above.',
-    cardSummary:'Summary & Hourly Rate', labelCount:'Entries', unitCount:'',
-    labelTotalHours:'Total Hours', labelPayment:'Total Payment', labelHourly:'Hourly Rate',
-    paymentLabel:'Payment', paymentUnit:'', hourlyUnit:'/hr',
-    hourlyPrefix:'Rate:', hourlyPlaceholder:'— /hr',
-    cardImages:'Deliverables',
-    uploadText:'Click or drag & drop images here',
-    uploadHint:'PNG / JPG / GIF etc. (multiple allowed)',
-    btnReset:'🗑 Reset', btnOpen:'📂 Open', btnSave:'💾 Save As', btnPDF:'📄 Export PDF',
-    confirmReset:'Reset all data? This will also clear saved data.',
-    promptFilename:'Enter file name (.json will be added)',
-    defaultFilename:'work-log',
-    confirmLoad:'will be loaded. Current data will be overwritten. Continue?',
-    savedAt:'Auto-saved', restoredFrom:'Restored from last save',
-    savedFile:'saved', loadedFile:'loaded',
-    savedAtLabel:'Saved at: ',
-    alertInput:'Please fill in date, task, and duration.',
-    selectTime:'Select...',
-    cardExpense:'Expenses', labelExpenseDate:'Date', labelExpenseName:'Item', labelExpenseAmount:'Amount', thExpenseName:'Item', thExpenseAmount:'Amount', emptyExpense:'No expenses yet. Add one using the form above.', labelTotalExpense:'Total Expenses', labelNetIncome:'Net Income', unitCurrency:'', labelPaymentInput:'Payment:', alertExpenseInput:'Please fill in date, item name, and amount.',
-  },
-  zh: {
-    appTitle:'工时追踪器', appSubtitle:'记录工时，计算时薪，导出PDF',
-    cardProject:'项目信息', labelProjectName:'项目名 / 客户名',
-    labelAuthor:'负责人', labelPeriod:'周期', labelNote:'备注',
-    cardLog:'工作记录', labelDate:'日期', labelTask:'工作内容',
-    labelHours:'工时', labelMemo:'备注',
-    thDate:'日期', thTask:'工作内容', thHours:'工时', thMemo:'备注',
-    emptyLog:'暂无记录，请使用上方表单添加。',
-    cardSummary:'统计 & 时薪计算', labelCount:'记录数', unitCount:'条',
-    labelTotalHours:'总工时', labelPayment:'总报酬', labelHourly:'时薪换算',
-    paymentLabel:'报酬', paymentUnit:'元', hourlyUnit:'元/时',
-    hourlyPrefix:'时薪:', hourlyPlaceholder:'— 元/时',
-    cardImages:'成果物',
-    uploadText:'点击或拖放图片到此处',
-    uploadHint:'PNG / JPG / GIF 等（可多选）',
-    btnReset:'🗑 重置', btnOpen:'📂 打开', btnSave:'💾 另存为', btnPDF:'📄 导出PDF',
-    confirmReset:'确定要重置所有数据吗？保存的数据也将被删除。',
-    promptFilename:'请输入文件名（自动添加.json）',
-    defaultFilename:'工作记录',
-    confirmLoad:'将被载入，当前数据会被覆盖，确定吗？',
-    savedAt:'已自动保存', restoredFrom:'已恢复上次保存的数据',
-    savedFile:'已保存', loadedFile:'已载入',
-    savedAtLabel:'保存时间：',
-    alertInput:'请填写日期、工作内容和工时。',
-    selectTime:'请选择...',
-    cardExpense:'经费・材料费', labelExpenseDate:'日期', labelExpenseName:'项目名', labelExpenseAmount:'金额', thExpenseName:'项目名', thExpenseAmount:'金额', emptyExpense:'暂无经费记录，请使用上方表单添加。', labelTotalExpense:'经费合计', labelNetIncome:'净收入', unitCurrency:'元', labelPaymentInput:'报酬 (元)：', alertExpenseInput:'请填写日期、项目名和金额。',
-  },
-  'zh-TW': {
-    appTitle:'工時追蹤器', appSubtitle:'記錄工時，計算時薪，匯出PDF',
-    cardProject:'專案資訊', labelProjectName:'專案名 / 客戶名',
-    labelAuthor:'負責人', labelPeriod:'期間', labelNote:'備註',
-    cardLog:'工作記錄', labelDate:'日期', labelTask:'工作內容',
-    labelHours:'工時', labelMemo:'備註',
-    thDate:'日期', thTask:'工作內容', thHours:'工時', thMemo:'備註',
-    emptyLog:'尚無記錄，請使用上方表單新增。',
-    cardSummary:'統計 & 時薪計算', labelCount:'記錄數', unitCount:'筆',
-    labelTotalHours:'總工時', labelPayment:'總報酬', labelHourly:'時薪換算',
-    paymentLabel:'報酬', paymentUnit:'元', hourlyUnit:'元/時',
-    hourlyPrefix:'時薪:', hourlyPlaceholder:'— 元/時',
-    cardImages:'成果物',
-    uploadText:'點擊或拖放圖片至此',
-    uploadHint:'PNG / JPG / GIF 等（可複選）',
-    btnReset:'🗑 重置', btnOpen:'📂 開啟', btnSave:'💾 另存新檔', btnPDF:'📄 匯出PDF',
-    confirmReset:'確定要重置所有資料嗎？儲存的資料也將被刪除。',
-    promptFilename:'請輸入檔案名稱（自動加上.json）',
-    defaultFilename:'工作記錄',
-    confirmLoad:'將被載入，目前資料將被覆蓋，確定嗎？',
-    savedAt:'已自動儲存', restoredFrom:'已還原上次儲存的資料',
-    savedFile:'已儲存', loadedFile:'已載入',
-    savedAtLabel:'儲存時間：',
-    alertInput:'請填寫日期、工作內容和工時。',
-    selectTime:'請選擇...',
-    cardExpense:'經費・材料費', labelExpenseDate:'日期', labelExpenseName:'項目名', labelExpenseAmount:'金額', thExpenseName:'項目名', thExpenseAmount:'金額', emptyExpense:'尚無經費記錄，請使用上方表單新增。', labelTotalExpense:'經費合計', labelNetIncome:'淨收入', unitCurrency:'元', labelPaymentInput:'報酬 (元)：', alertExpenseInput:'請填寫日期、項目名和金額。',
-  },
-  ko: {
-    appTitle:'작업 시간 트래커', appSubtitle:'작업 로그 기록, 시급 계산 & PDF 출력',
-    cardProject:'프로젝트 정보', labelProjectName:'프로젝트명 / 클라이언트명',
-    labelAuthor:'담당자명', labelPeriod:'기간', labelNote:'메모',
-    cardLog:'작업 로그', labelDate:'날짜', labelTask:'작업 내용',
-    labelHours:'작업 시간', labelMemo:'메모',
-    thDate:'날짜', thTask:'작업 내용', thHours:'시간', thMemo:'메모',
-    emptyLog:'작업 로그가 없습니다. 위 양식에서 추가해 주세요.',
-    cardSummary:'집계 & 시급 계산', labelCount:'작업 건수', unitCount:'건',
-    labelTotalHours:'총 작업 시간', labelPayment:'보수 합계', labelHourly:'시급 환산',
-    paymentLabel:'보수', paymentUnit:'원', hourlyUnit:'원/시',
-    hourlyPrefix:'시급:', hourlyPlaceholder:'— 원/시',
-    cardImages:'완성품・성과물',
-    uploadText:'클릭하거나 이미지를 드래그 앤 드롭',
-    uploadHint:'PNG / JPG / GIF 등 (여러 개 가능)',
-    btnReset:'🗑 초기화', btnOpen:'📂 열기', btnSave:'💾 다른 이름으로 저장', btnPDF:'📄 PDF 출력',
-    confirmReset:'모든 데이터를 초기화하시겠습니까? 저장된 데이터도 삭제됩니다.',
-    promptFilename:'파일 이름을 입력하세요 (.json 자동 추가)',
-    defaultFilename:'작업기록',
-    confirmLoad:'을 불러옵니다. 현재 데이터가 덮어씌워집니다. 계속하시겠습니까?',
-    savedAt:'자동 저장됨', restoredFrom:'이전 저장 데이터를 복원했습니다',
-    savedFile:'저장됨', loadedFile:'불러옴',
-    savedAtLabel:'저장 시간: ',
-    alertInput:'날짜, 작업 내용, 시간을 선택해 주세요.',
-    selectTime:'선택...',
-    cardExpense:'경비・재료비', labelExpenseDate:'날짜', labelExpenseName:'항목명', labelExpenseAmount:'금액', thExpenseName:'항목명', thExpenseAmount:'금액', emptyExpense:'경비 기록이 없습니다. 위 양식에서 추가해 주세요.', labelTotalExpense:'경비 합계', labelNetIncome:'차감 지급액', unitCurrency:'원', labelPaymentInput:'보수 (원)：', alertExpenseInput:'날짜, 항목명, 금액을 입력해 주세요.',
-  },
-  es: {
-    appTitle:'Rastreador de horas', appSubtitle:'Registra horas, calcula tarifa por hora y exporta PDF',
-    cardProject:'Información del proyecto', labelProjectName:'Nombre del proyecto / cliente',
-    labelAuthor:'Responsable', labelPeriod:'Período', labelNote:'Notas',
-    cardLog:'Registro de trabajo', labelDate:'Fecha', labelTask:'Tarea',
-    labelHours:'Duración', labelMemo:'Memo',
-    thDate:'Fecha', thTask:'Tarea', thHours:'Horas', thMemo:'Memo',
-    emptyLog:'No hay registros. Añade uno con el formulario de arriba.',
-    cardSummary:'Resumen & Tarifa por hora', labelCount:'Entradas', unitCount:'',
-    labelTotalHours:'Horas totales', labelPayment:'Pago total', labelHourly:'Tarifa/hora',
-    paymentLabel:'Pago', paymentUnit:'', hourlyUnit:'/h',
-    hourlyPrefix:'Tarifa:', hourlyPlaceholder:'— /h',
-    cardImages:'Entregables',
-    uploadText:'Haz clic o arrastra imágenes aquí',
-    uploadHint:'PNG / JPG / GIF etc. (varios permitidos)',
-    btnReset:'🗑 Reiniciar', btnOpen:'📂 Abrir', btnSave:'💾 Guardar como', btnPDF:'📄 Exportar PDF',
-    confirmReset:'¿Restablecer todos los datos? También se borrarán los datos guardados.',
-    promptFilename:'Introduce el nombre del archivo (se añadirá .json)',
-    defaultFilename:'registro-trabajo',
-    confirmLoad:'se cargará. Los datos actuales serán sobreescritos. ¿Continuar?',
-    savedAt:'Guardado automáticamente', restoredFrom:'Datos restaurados del último guardado',
-    savedFile:'guardado', loadedFile:'cargado',
-    savedAtLabel:'Guardado: ',
-    alertInput:'Por favor, rellena la fecha, la tarea y la duración.',
-    selectTime:'Seleccionar...',
-    cardExpense:'Gastos', labelExpenseDate:'Fecha', labelExpenseName:'Concepto', labelExpenseAmount:'Importe', thExpenseName:'Concepto', thExpenseAmount:'Importe', emptyExpense:'Sin gastos. Añade uno con el formulario.', labelTotalExpense:'Total gastos', labelNetIncome:'Ingreso neto', unitCurrency:'', labelPaymentInput:'Pago:', alertExpenseInput:'Por favor, rellena la fecha, el concepto y el importe.',
-  },
-  fr: {
-    appTitle:'Suivi du temps', appSubtitle:'Enregistrez vos heures, calculez votre taux horaire et exportez en PDF',
-    cardProject:'Informations projet', labelProjectName:'Nom du projet / client',
-    labelAuthor:'Responsable', labelPeriod:'Période', labelNote:'Notes',
-    cardLog:'Journal de travail', labelDate:'Date', labelTask:'Tâche',
-    labelHours:'Durée', labelMemo:'Mémo',
-    thDate:'Date', thTask:'Tâche', thHours:'Heures', thMemo:'Mémo',
-    emptyLog:'Aucune entrée. Ajoutez-en une via le formulaire ci-dessus.',
-    cardSummary:'Résumé & Taux horaire', labelCount:'Entrées', unitCount:'',
-    labelTotalHours:'Total heures', labelPayment:'Paiement total', labelHourly:'Taux horaire',
-    paymentLabel:'Paiement', paymentUnit:'', hourlyUnit:'/h',
-    hourlyPrefix:'Taux:', hourlyPlaceholder:'— /h',
-    cardImages:'Livrables',
-    uploadText:'Cliquez ou glissez-déposez des images ici',
-    uploadHint:'PNG / JPG / GIF etc. (plusieurs autorisés)',
-    btnReset:'🗑 Réinitialiser', btnOpen:'📂 Ouvrir', btnSave:'💾 Enregistrer sous', btnPDF:'📄 Exporter PDF',
-    confirmReset:'Réinitialiser toutes les données ? Les données sauvegardées seront aussi supprimées.',
-    promptFilename:'Entrez le nom du fichier (.json sera ajouté)',
-    defaultFilename:'journal-travail',
-    confirmLoad:'sera chargé. Les données actuelles seront écrasées. Continuer ?',
-    savedAt:'Sauvegarde auto', restoredFrom:'Données restaurées depuis la dernière sauvegarde',
-    savedFile:'sauvegardé', loadedFile:'chargé',
-    savedAtLabel:'Sauvegardé le : ',
-    alertInput:'Veuillez renseigner la date, la tâche et la durée.',
-    selectTime:'Sélectionner...',
-    cardExpense:'Dépenses', labelExpenseDate:'Date', labelExpenseName:'Libellé', labelExpenseAmount:'Montant', thExpenseName:'Libellé', thExpenseAmount:'Montant', emptyExpense:'Aucune dépense. Ajoutez-en une via le formulaire.', labelTotalExpense:'Total dépenses', labelNetIncome:'Revenu net', unitCurrency:'', labelPaymentInput:'Paiement :', alertExpenseInput:'Veuillez renseigner la date, le libellé et le montant.',
-  },
-  pt: {
-    appTitle:'Rastreador de horas', appSubtitle:'Registre horas, calcule taxa horária e exporte PDF',
-    cardProject:'Informações do projeto', labelProjectName:'Nome do projeto / cliente',
-    labelAuthor:'Responsável', labelPeriod:'Período', labelNote:'Notas',
-    cardLog:'Registro de trabalho', labelDate:'Data', labelTask:'Tarefa',
-    labelHours:'Duração', labelMemo:'Memo',
-    thDate:'Data', thTask:'Tarefa', thHours:'Horas', thMemo:'Memo',
-    emptyLog:'Nenhum registro. Adicione um usando o formulário acima.',
-    cardSummary:'Resumo & Taxa horária', labelCount:'Entradas', unitCount:'',
-    labelTotalHours:'Total de horas', labelPayment:'Pagamento total', labelHourly:'Taxa horária',
-    paymentLabel:'Pagamento', paymentUnit:'', hourlyUnit:'/h',
-    hourlyPrefix:'Taxa:', hourlyPlaceholder:'— /h',
-    cardImages:'Entregáveis',
-    uploadText:'Clique ou arraste imagens aqui',
-    uploadHint:'PNG / JPG / GIF etc. (vários permitidos)',
-    btnReset:'🗑 Redefinir', btnOpen:'📂 Abrir', btnSave:'💾 Salvar como', btnPDF:'📄 Exportar PDF',
-    confirmReset:'Redefinir todos os dados? Os dados salvos também serão excluídos.',
-    promptFilename:'Digite o nome do arquivo (.json será adicionado)',
-    defaultFilename:'registro-trabalho',
-    confirmLoad:'será carregado. Os dados atuais serão substituídos. Continuar?',
-    savedAt:'Salvo automaticamente', restoredFrom:'Dados restaurados do último salvamento',
-    savedFile:'salvo', loadedFile:'carregado',
-    savedAtLabel:'Salvo em: ',
-    alertInput:'Por favor, preencha a data, a tarefa e a duração.',
-    selectTime:'Selecionar...',
-    cardExpense:'Despesas', labelExpenseDate:'Data', labelExpenseName:'Item', labelExpenseAmount:'Valor', thExpenseName:'Item', thExpenseAmount:'Valor', emptyExpense:'Sem despesas. Adicione uma com o formulário acima.', labelTotalExpense:'Total despesas', labelNetIncome:'Receita líquida', unitCurrency:'', labelPaymentInput:'Pagamento:', alertExpenseInput:'Por favor, preencha a data, o item e o valor.',
-  },
-  de: {
-    appTitle:'Arbeitszeiterfassung', appSubtitle:'Arbeitszeiten erfassen, Stundenlohn berechnen & PDF exportieren',
-    cardProject:'Projektinformationen', labelProjectName:'Projekt- / Kundenname',
-    labelAuthor:'Verantwortliche Person', labelPeriod:'Zeitraum', labelNote:'Notizen',
-    cardLog:'Arbeitsprotokoll', labelDate:'Datum', labelTask:'Aufgabe',
-    labelHours:'Dauer', labelMemo:'Memo',
-    thDate:'Datum', thTask:'Aufgabe', thHours:'Stunden', thMemo:'Memo',
-    emptyLog:'Keine Einträge vorhanden. Fügen Sie einen mit dem Formular oben hinzu.',
-    cardSummary:'Übersicht & Stundenlohn', labelCount:'Einträge', unitCount:'',
-    labelTotalHours:'Gesamtstunden', labelPayment:'Gesamtvergütung', labelHourly:'Stundenlohn',
-    paymentLabel:'Vergütung', paymentUnit:'', hourlyUnit:'/Std',
-    hourlyPrefix:'Stundenlohn:', hourlyPlaceholder:'— /Std',
-    cardImages:'Lieferergebnisse',
-    uploadText:'Klicken oder Bilder hier ablegen',
-    uploadHint:'PNG / JPG / GIF usw. (mehrere erlaubt)',
-    btnReset:'🗑 Zurücksetzen', btnOpen:'📂 Öffnen', btnSave:'💾 Speichern unter', btnPDF:'📄 PDF exportieren',
-    confirmReset:'Alle Daten zurücksetzen? Auch gespeicherte Daten werden gelöscht.',
-    promptFilename:'Dateinamen eingeben (.json wird hinzugefügt)',
-    defaultFilename:'arbeitsprotokoll',
-    confirmLoad:'wird geladen. Aktuelle Daten werden überschrieben. Fortfahren?',
-    savedAt:'Automatisch gespeichert', restoredFrom:'Daten aus letzter Sicherung wiederhergestellt',
-    savedFile:'gespeichert', loadedFile:'geladen',
-    savedAtLabel:'Gespeichert: ',
-    alertInput:'Bitte Datum, Aufgabe und Dauer angeben.',
-    selectTime:'Auswählen...',
-    cardExpense:'Ausgaben', labelExpenseDate:'Datum', labelExpenseName:'Bezeichnung', labelExpenseAmount:'Betrag', thExpenseName:'Bezeichnung', thExpenseAmount:'Betrag', emptyExpense:'Keine Ausgaben. Fügen Sie eine mit dem Formular hinzu.', labelTotalExpense:'Ausgaben gesamt', labelNetIncome:'Nettoverdienst', unitCurrency:'', labelPaymentInput:'Vergütung:', alertExpenseInput:'Bitte Datum, Bezeichnung und Betrag angeben.',
-  },
-};
-
-let currentLang = localStorage.getItem('lang') || 'ja';
-
-function t(key) {
-  return (TRANSLATIONS[currentLang] || TRANSLATIONS.ja)[key] || TRANSLATIONS.ja[key] || key;
+function toHHMM(h) {
+  const totalMin = Math.round(h * 60);
+  const hh = Math.floor(totalMin / 60);
+  const mm = totalMin % 60;
+  return String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0');
 }
 
-function applyLang() {
-  // data-i18n elements
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    const val = t(key);
-    // preserve emoji prefix for buttons
-    if (['btnReset','btnOpen','btnSave','btnPDF'].includes(key)) {
-      el.textContent = val;
-    } else {
-      el.textContent = val;
-    }
-  });
+function esc(s) {
+  if (!s) return '';
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
-  // document title & html lang
-  document.title = t('appTitle');
-  document.documentElement.lang = currentLang;
+// ─────────────────────────────────────────────
+//  作業ログ
+// ─────────────────────────────────────────────
+function addEntry() {
+  const date  = document.getElementById('entry-date').value;
+  const task  = document.getElementById('entry-task').value.trim();
+  const sel   = document.getElementById('entry-hours');
+  const hours = parseFloat(sel.value);
+  const note  = document.getElementById('entry-note').value.trim();
 
-  // placeholders
-  document.getElementById('project-name').placeholder = { ja:'例：〇〇サイトリニューアル', en:'e.g. Website Redesign', zh:'例：网站改版', 'zh-TW':'例：網站改版', ko:'예：웹사이트 리뉴얼', es:'ej.: Rediseño web', fr:'ex. : Refonte du site', pt:'ex.: Redesign do site', de:'z.B. Website-Redesign' }[currentLang] || '';
-  document.getElementById('author-name').placeholder = { ja:'例：山田 太郎', en:'e.g. John Smith', zh:'例：张三', 'zh-TW':'例：張三', ko:'예：홍길동', es:'ej.: Juan García', fr:'ex. : Jean Dupont', pt:'ex.: João Silva', de:'z.B. Max Mustermann' }[currentLang] || '';
-  document.getElementById('entry-task').placeholder = { ja:'例：デザイン修正', en:'e.g. Design revision', zh:'例：设计修改', 'zh-TW':'例：設計修改', ko:'예：디자인 수정', es:'ej.: Revisión de diseño', fr:'ex. : Révision du design', pt:'ex.: Revisão de design', de:'z.B. Design-Überarbeitung' }[currentLang] || '';
-
-  // payment label
-  document.querySelector('.payment-row label').textContent = t('paymentLabel') + '：';
-
-  // hourly display
-  const hd = document.getElementById('hourly-display');
-  const totalHours = entries.reduce((s,e) => s + e.hours, 0);
-  const payment = parseFloat(document.getElementById('payment-amount').value);
-  if (!isNaN(payment) && payment > 0 && totalHours > 0) {
-    const hourly = Math.round(payment / totalHours);
-    hd.textContent = t('hourlyPrefix') + ' ' + hourly.toLocaleString() + ' ' + t('hourlyUnit');
-  } else {
-    hd.textContent = t('hourlyPlaceholder');
+  if (!date || !task || isNaN(hours) || hours <= 0) {
+    alert('日付・作業内容・作業時間を入力してください。');
+    return;
   }
 
-  // summary units
-  document.querySelector('#stat-payment + .summary-unit').textContent = t('paymentUnit');
-  document.querySelector('#stat-hourly + .summary-unit').textContent = t('hourlyUnit');
+  entries.push({ id: Date.now(), date, task, hours, note });
+  entries.sort((a,b) => a.date.localeCompare(b.date));
 
-  // time select placeholder
-  const sel = document.getElementById('entry-hours');
-  if (sel.options[0] && sel.options[0].value === '') sel.options[0].textContent = t('selectTime');
+  document.getElementById('entry-task').value = '';
+  sel.value = '';
+  document.getElementById('entry-note').value = '';
 
-  // empty log row
-  const emptyRow = document.getElementById('empty-row');
-  if (emptyRow) emptyRow.querySelector('td').textContent = t('emptyLog');
-
-  // update lang bar active state
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === currentLang);
-  });
-
-  localStorage.setItem('lang', currentLang);
+  renderTable();
+  updateStats();
+  scheduleSave();
 }
 
-function buildLangBar() {
-  const bar = document.getElementById('lang-bar');
-  bar.innerHTML = LANGS.map(l =>
-    `<button class="lang-btn${l.code === currentLang ? ' active' : ''}" data-lang="${l.code}" onclick="switchLang('${l.code}')">${l.label}</button>`
-  ).join('');
+function deleteEntry(id) {
+  entries = entries.filter(e => e.id !== id);
+  renderTable();
+  updateStats();
+  scheduleSave();
 }
 
-function switchLang(code) {
-  currentLang = code;
-  applyLang();
+function renderTable() {
+  const tbody = document.getElementById('log-body');
+  if (entries.length === 0) {
+    tbody.innerHTML = '<tr id="empty-row"><td colspan="5" class="empty-state">作業ログがありません。上のフォームから追加してください。</td></tr>';
+    return;
+  }
+  tbody.innerHTML = entries.map(e => `
+    <tr>
+      <td class="td-date">${e.date}</td>
+      <td class="td-task">${esc(e.task)}</td>
+      <td class="td-hours">${toHHMM(e.hours)}<span style="font-size:0.75rem;color:var(--text3);margin-left:4px">(${e.hours.toFixed(2)}h)</span></td>
+      <td class="td-note">${esc(e.note)}</td>
+      <td class="no-print"><button class="btn-del" onclick="deleteEntry(${e.id})">✕</button></td>
+    </tr>`).join('');
 }
 
-let entries = [];
-let expenses = [];
-let images = [];
-
-function today() {
-  return new Date().toISOString().split('T')[0];
-}
-
-document.getElementById('entry-date').value = today();
-document.getElementById('expense-date').value = today();
-
-
-// ── 経費ログ ──────────────────────────────────────────────
+// ─────────────────────────────────────────────
+//  経費ログ
+// ─────────────────────────────────────────────
 function addExpense() {
   const date   = document.getElementById('expense-date').value;
   const name   = document.getElementById('expense-name').value.trim();
@@ -1093,12 +552,12 @@ function addExpense() {
   const note   = document.getElementById('expense-note').value.trim();
 
   if (!date || !name || isNaN(amount) || amount < 0) {
-    alert(t('alertExpenseInput'));
+    alert('日付・項目名・金額を入力してください。');
     return;
   }
 
   expenses.push({ id: Date.now(), date, name, amount, note });
-  expenses.sort((a, b) => a.date.localeCompare(b.date));
+  expenses.sort((a,b) => a.date.localeCompare(b.date));
 
   document.getElementById('expense-name').value   = '';
   document.getElementById('expense-amount').value = '';
@@ -1119,144 +578,73 @@ function deleteExpense(id) {
 function renderExpenses() {
   const tbody = document.getElementById('expense-body');
   if (expenses.length === 0) {
-    tbody.innerHTML = `<tr id="expense-empty-row"><td colspan="5" class="empty-state">${t('emptyExpense')}</td></tr>`;
+    tbody.innerHTML = '<tr id="expense-empty-row"><td colspan="5" class="empty-state">経費・材料費がありません。上のフォームから追加してください。</td></tr>';
     return;
   }
   tbody.innerHTML = expenses.map(e => `
     <tr>
       <td class="td-date">${e.date}</td>
       <td class="td-task">${esc(e.name)}</td>
-      <td class="td-hours" style="color:#c0392b">−${e.amount.toLocaleString()}</td>
+      <td class="td-amount">−${e.amount.toLocaleString('ja-JP')}円</td>
       <td class="td-note">${esc(e.note)}</td>
-      <td class="no-print"><button class="btn-del" onclick="deleteExpense(${e.id})" title="削除">✕</button></td>
-    </tr>
-  `).join('');
+      <td class="no-print"><button class="btn-del" onclick="deleteExpense(${e.id})">✕</button></td>
+    </tr>`).join('');
 }
 
-function parseHHMM(str) {
-  str = str.trim();
-  const m1 = str.match(/^(\d+):(\d{1,2})$/);
-  if (m1) {
-    const h = parseInt(m1[1], 10);
-    const m = parseInt(m1[2], 10);
-    if (m >= 60) return null;
-    return h + m / 60;
-  }
-  const m2 = str.match(/^(\d+)$/);
-  if (m2) return parseInt(m2[1], 10);
-  return null;
-}
-
-function toHHMM(decimalHours) {
-  const totalMin = Math.round(decimalHours * 60);
-  const h = Math.floor(totalMin / 60);
-  const m = totalMin % 60;
-  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
-}
-
-function addEntry() {
-  const date = document.getElementById('entry-date').value;
-  const task = document.getElementById('entry-task').value.trim();
-  const sel = document.getElementById('entry-hours');
-  const hours = parseFloat(sel.value);
-  const note = document.getElementById('entry-note').value.trim();
-
-  if (!date || !task || isNaN(hours) || hours <= 0) {
-    alert(t('alertInput'));
-    return;
-  }
-
-  entries.push({ id: Date.now(), date, task, hours, note });
-  entries.sort((a, b) => a.date.localeCompare(b.date));
-
-  document.getElementById('entry-task').value = '';
-  sel.value = '';
-  document.getElementById('entry-note').value = '';
-
-  renderTable();
-  updateStats();
-  scheduleSave();
-}
-
-function deleteEntry(id) {
-  entries = entries.filter(e => e.id !== id);
-  renderTable();
-  updateStats();
-  scheduleSave();
-}
-
-function renderTable() {
-  const tbody = document.getElementById('log-body');
-
-  if (entries.length === 0) {
-    tbody.innerHTML = `<tr id="empty-row"><td colspan="5" class="empty-state">${t('emptyLog')}</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = entries.map(e => `
-    <tr>
-      <td class="td-date">${e.date}</td>
-      <td class="td-task">${esc(e.task)}</td>
-      <td class="td-hours">${toHHMM(e.hours)}<span style="font-size:0.75rem;color:var(--text3);margin-left:4px">(${e.hours.toFixed(2)}h)</span></td>
-      <td class="td-note">${esc(e.note)}</td>
-      <td class="no-print"><button class="btn-del" onclick="deleteEntry(${e.id})" title="削除">✕</button></td>
-    </tr>
-  `).join('');
-}
-
+// ─────────────────────────────────────────────
+//  集計・時給計算
+// ─────────────────────────────────────────────
 function updateStats() {
-  const count = entries.length;
-  const totalHours = entries.reduce((s, e) => s + e.hours, 0);
-
-  document.getElementById('stat-count').textContent = count;
-  const hhmm = toHHMM(totalHours);
+  const totalHours = entries.reduce((s,e) => s + e.hours, 0);
+  document.getElementById('stat-count').textContent = entries.length;
   document.getElementById('stat-hours').textContent = totalHours.toFixed(2);
-  document.getElementById('stat-hours-hhmm').textContent = hhmm;
-
+  document.getElementById('stat-hours-hhmm').textContent = toHHMM(totalHours);
   calcHourly();
 }
 
 function calcHourly() {
-  const totalHours  = entries.reduce((s, e) => s + e.hours, 0);
-  const totalExpense = expenses.reduce((s, e) => s + e.amount, 0);
-  const payment     = parseFloat(document.getElementById('payment-amount').value);
-  const hasPayment  = !isNaN(payment) && payment > 0;
+  const totalHours   = entries.reduce((s,e) => s + e.hours, 0);
+  const totalExpense = expenses.reduce((s,e) => s + e.amount, 0);
+  const payment      = parseFloat(document.getElementById('payment-amount').value);
+  const hasPayment   = !isNaN(payment) && payment > 0;
 
   // 経費合計
-  if (totalExpense > 0) {
-    document.getElementById('stat-expense').textContent = '−' + totalExpense.toLocaleString();
-  } else {
-    document.getElementById('stat-expense').textContent = '—';
-  }
+  document.getElementById('stat-expense').textContent =
+    totalExpense > 0 ? totalExpense.toLocaleString('ja-JP') : '—';
 
   if (hasPayment) {
-    document.getElementById('stat-payment').textContent = payment.toLocaleString();
+    document.getElementById('stat-payment').textContent = payment.toLocaleString('ja-JP');
+
     const net = payment - totalExpense;
-    document.getElementById('stat-net').textContent = net.toLocaleString();
-    document.getElementById('stat-net').style.color = net >= 0 ? 'var(--accent)' : '#c0392b';
+    const netEl = document.getElementById('stat-net');
+    netEl.textContent = net.toLocaleString('ja-JP');
+    netEl.style.color = net >= 0 ? 'var(--accent)' : 'var(--danger)';
 
     if (totalHours > 0) {
       const hourly = Math.round(net / totalHours);
-      document.getElementById('stat-hourly').textContent = hourly.toLocaleString();
-      document.getElementById('hourly-display').textContent = `${t('hourlyPrefix')} ${hourly.toLocaleString()} ${t('hourlyUnit')}`;
+      document.getElementById('stat-hourly').textContent = hourly.toLocaleString('ja-JP');
+      document.getElementById('hourly-display').textContent = `時給: ${hourly.toLocaleString('ja-JP')} 円/時`;
     } else {
       document.getElementById('stat-hourly').textContent = '—';
-      document.getElementById('hourly-display').textContent = t('hourlyPlaceholder');
+      document.getElementById('hourly-display').textContent = '時給: — 円/時';
     }
   } else {
     document.getElementById('stat-payment').textContent = '—';
     document.getElementById('stat-net').textContent = '—';
     document.getElementById('stat-net').style.color = 'var(--accent)';
     document.getElementById('stat-hourly').textContent = '—';
-    document.getElementById('hourly-display').textContent = t('hourlyPlaceholder');
+    document.getElementById('hourly-display').textContent = '時給: — 円/時';
   }
 }
 
+// ─────────────────────────────────────────────
+//  画像
+// ─────────────────────────────────────────────
 function handleImages(files) {
   Array.from(files).forEach(file => {
     if (!file.type.startsWith('image/')) return;
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = e => {
       images.push({ id: Date.now() + Math.random(), src: e.target.result, name: file.name });
       renderImages();
       scheduleSave();
@@ -1273,123 +661,47 @@ function removeImage(id) {
 
 function renderImages() {
   const grid = document.getElementById('preview-grid');
-  if (images.length === 0) {
-    grid.innerHTML = '';
-    return;
-  }
+  if (images.length === 0) { grid.innerHTML = ''; return; }
   grid.innerHTML = images.map(img => `
     <div class="preview-item">
       <img src="${img.src}" alt="${esc(img.name)}">
       <button class="preview-remove no-print" onclick="removeImage(${img.id})">✕</button>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
+// ─────────────────────────────────────────────
+//  PDF出力
+// ─────────────────────────────────────────────
 function exportPDF() {
   const projectName = document.getElementById('project-name').value || '作業時間レポート';
   const author = document.getElementById('author-name').value;
   const period = document.getElementById('period').value;
 
-  const titleBlock = document.getElementById('pdf-title-block');
-  const metaBlock = document.getElementById('pdf-meta-block');
+  const tb = document.getElementById('pdf-title-block');
+  const mb = document.getElementById('pdf-meta-block');
+  tb.textContent = projectName;
+  tb.style.display = 'block';
 
-  titleBlock.textContent = projectName;
-  titleBlock.style.display = 'block';
-
-  let meta = `出力日：${new Date().toLocaleDateString('ja-JP')}`;
-  if (author) meta += `　担当：${author}`;
-  if (period) meta += `　期間：${period}`;
-  metaBlock.textContent = meta;
-  metaBlock.style.display = 'block';
+  let meta = '出力日：' + new Date().toLocaleDateString('ja-JP');
+  if (author) meta += '　担当：' + author;
+  if (period) meta += '　期間：' + period;
+  mb.textContent = meta;
+  mb.style.display = 'block';
 
   window.print();
-
-  setTimeout(() => {
-    titleBlock.style.display = 'none';
-    metaBlock.style.display = 'none';
-  }, 1000);
+  setTimeout(() => { tb.style.display = 'none'; mb.style.display = 'none'; }, 1000);
 }
 
-// ── LocalStorage 自動保存 ──────────────────────────────
-const STORAGE_KEY = 'work_tracker_v1';
+// ─────────────────────────────────────────────
+//  LocalStorage 自動保存
+// ─────────────────────────────────────────────
+const STORAGE_KEY = 'worktracker_v2';
 let saveTimer = null;
-
-function saveData() {
-  const data = {
-    entries,
-    images,
-    projectName: document.getElementById('project-name').value,
-    authorName:  document.getElementById('author-name').value,
-    period:      document.getElementById('period').value,
-    noteProject: document.getElementById('note-project').value,
-    payment:     document.getElementById('payment-amount').value,
-    expenses,
-    savedAt:     new Date().toISOString()
-  };
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    const ts2 = new Date().toLocaleTimeString();
-    document.getElementById('save-status').textContent = `✓ ${t('savedAt')} ${ts2}`;
-  } catch(e) {
-    document.getElementById('save-status').textContent = '⚠ 保存容量超過（画像が多すぎる可能性があります）';
-  }
-}
-
-function scheduleSave() {
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(saveData, 600);
-}
-
-function loadData() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return;
-    const data = JSON.parse(raw);
-    entries  = data.entries  || [];
-    expenses = data.expenses || [];
-    images   = data.images   || [];
-    if (data.projectName) document.getElementById('project-name').value = data.projectName;
-    if (data.authorName)  document.getElementById('author-name').value  = data.authorName;
-    if (data.period)      document.getElementById('period').value       = data.period;
-    if (data.noteProject) document.getElementById('note-project').value = data.noteProject;
-    if (data.payment)     document.getElementById('payment-amount').value = data.payment;
-    renderTable();
-    renderExpenses();
-    renderImages();
-    updateStats();
-    if (data.savedAt) {
-      const restoredTs = new Date(data.savedAt).toLocaleString();
-      document.getElementById('save-status').textContent = `✓ ${t('restoredFrom')}（${restoredTs}）`;
-    }
-  } catch(e) { /* 読み込み失敗時は無視 */ }
-}
-
-// プロジェクト情報フィールドの変更を監視
-['project-name','author-name','period','note-project','payment-amount'].forEach(id => {
-  document.getElementById(id).addEventListener('input', scheduleSave);
-});
-
-function clearAll() {
-  if (!confirm(t('confirmReset'))) return;
-  entries  = [];
-  expenses = [];
-  images   = [];
-  document.getElementById('project-name').value = '';
-  document.getElementById('author-name').value = '';
-  document.getElementById('period').value = '';
-  document.getElementById('note-project').value = '';
-  document.getElementById('payment-amount').value = '';
-  localStorage.removeItem(STORAGE_KEY);
-  document.getElementById('save-status').textContent = '';
-  renderTable();
-  renderImages();
-  updateStats();
-}
 
 function collectData() {
   return {
-    version: 1,
-    savedAt: new Date().toISOString(),
+    version: 2,
+    savedAt:     new Date().toISOString(),
     projectName: document.getElementById('project-name').value,
     authorName:  document.getElementById('author-name').value,
     period:      document.getElementById('period').value,
@@ -1405,10 +717,10 @@ function applyData(data) {
   entries  = data.entries  || [];
   expenses = data.expenses || [];
   images   = data.images   || [];
-  if (data.projectName) document.getElementById('project-name').value = data.projectName;
-  if (data.authorName)  document.getElementById('author-name').value  = data.authorName;
-  if (data.period)      document.getElementById('period').value       = data.period;
-  if (data.noteProject) document.getElementById('note-project').value = data.noteProject;
+  if (data.projectName) document.getElementById('project-name').value  = data.projectName;
+  if (data.authorName)  document.getElementById('author-name').value   = data.authorName;
+  if (data.period)      document.getElementById('period').value        = data.period;
+  if (data.noteProject) document.getElementById('note-project').value  = data.noteProject;
   if (data.payment)     document.getElementById('payment-amount').value = data.payment;
   renderTable();
   renderExpenses();
@@ -1416,81 +728,124 @@ function applyData(data) {
   updateStats();
 }
 
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+      const t = new Date().toLocaleTimeString('ja-JP');
+      document.getElementById('save-status').textContent = '✓ 自動保存済 ' + t;
+    } catch(e) {
+      document.getElementById('save-status').textContent = '⚠ 保存容量超過';
+    }
+  }, 600);
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    applyData(data);
+    if (data.savedAt) {
+      const t = new Date(data.savedAt).toLocaleString('ja-JP');
+      document.getElementById('save-status').textContent = '✓ 前回のデータを復元しました（' + t + '）';
+    }
+  } catch(e) { /* 無視 */ }
+}
+
+// ─────────────────────────────────────────────
+//  ファイル保存・読み込み
+// ─────────────────────────────────────────────
 function saveToFile() {
   const projectName = document.getElementById('project-name').value.trim();
   const defaultName = projectName
-    ? projectName.replace(/[\/:*?"<>|]/g, '_') + '_' + t('defaultFilename')
-    : t('defaultFilename');
+    ? projectName.replace(/[\\/:*?"<>|]/g, '_') + '_作業記録'
+    : '作業記録';
+  const fileName = prompt('ファイル名を入力してください（.jsonは自動付与）', defaultName);
+  if (fileName === null) return;
 
-  const fileName = prompt(t('promptFilename'), defaultName);
-  if (fileName === null) return; // キャンセル
-
-  const data = collectData();
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(collectData(), null, 2)], { type: 'application/json' });
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
-  a.href     = url;
+  a.href = url;
   a.download = (fileName.trim() || defaultName) + '.json';
   a.click();
   URL.revokeObjectURL(url);
 
-  const ts = new Date().toLocaleTimeString();
-  document.getElementById('save-status').textContent = `💾 ${a.download} ${t('savedFile')}（${ts}）`;
+  const t = new Date().toLocaleTimeString('ja-JP');
+  document.getElementById('save-status').textContent = '💾 ' + a.download + ' を保存しました（' + t + '）';
 }
 
 function loadFromFile(input) {
   const file = input.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = (e) => {
+  reader.onload = e => {
     try {
       const data = JSON.parse(e.target.result);
-      if (!data.version) throw new Error('形式が不正です');
-      if (!confirm(`「${file.name}」${t('confirmLoad')}`)) return;
+      if (!confirm('「' + file.name + '」を読み込みます。現在のデータは上書きされます。よろしいですか？')) return;
       applyData(data);
       scheduleSave();
-      const savedTs = data.savedAt ? new Date(data.savedAt).toLocaleString() : '';
-      document.getElementById('save-status').textContent = `📂 ${file.name} ${t('loadedFile')}${savedTs ? '（' + t('savedAtLabel') + savedTs + '）' : ''}`;
+      const t = data.savedAt ? new Date(data.savedAt).toLocaleString('ja-JP') : '';
+      document.getElementById('save-status').textContent = '📂 ' + file.name + ' を読み込みました' + (t ? '（保存日時：' + t + '）' : '');
     } catch(err) {
-      alert('ファイルの読み込みに失敗しました。\n' + err.message);
+      alert('読み込みに失敗しました。\n' + err.message);
     }
     input.value = '';
   };
   reader.readAsText(file);
 }
 
-function esc(str) {
-  if (!str) return '';
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function clearAll() {
+  if (!confirm('すべてのデータをリセットしますか？\n保存データも削除されます。')) return;
+  entries  = [];
+  expenses = [];
+  images   = [];
+  ['project-name','author-name','period','note-project','payment-amount'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('save-status').textContent = '';
+  renderTable();
+  renderExpenses();
+  renderImages();
+  updateStats();
 }
 
-// 起動時にデータ復元・言語初期化
-buildLangBar();
-loadData();
-applyLang();
+// ─────────────────────────────────────────────
+//  初期化
+// ─────────────────────────────────────────────
+// 日付の初期値
+document.getElementById('entry-date').value   = today();
+document.getElementById('expense-date').value = today();
 
-// Populate time dropdown: 15min steps up to 12h
+// 作業時間プルダウン（5分刻み 0:05〜12:00）
 (function() {
   const sel = document.getElementById('entry-hours');
-  for (let totalMin = 5; totalMin <= 12 * 60; totalMin += 5) {
-    const h = Math.floor(totalMin / 60);
-    const m = totalMin % 60;
-    const label = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  for (let m = 5; m <= 720; m += 5) {
+    const h   = Math.floor(m / 60);
+    const min = m % 60;
     const opt = document.createElement('option');
-    opt.value = (totalMin / 60).toString();
-    opt.textContent = label;
+    opt.value = (m / 60).toString();
+    opt.textContent = String(h).padStart(2,'0') + ':' + String(min).padStart(2,'0');
     sel.appendChild(opt);
   }
 })();
 
-// Enter key on task → focus select
+// フィールド変更で自動保存
+['project-name','author-name','period','note-project','payment-amount'].forEach(id => {
+  document.getElementById(id).addEventListener('input', scheduleSave);
+});
+
+// Enterキー
 document.getElementById('entry-task').addEventListener('keydown', e => {
   if (e.key === 'Enter') document.getElementById('entry-hours').focus();
 });
 
-// Drag and drop
+// ドラッグ＆ドロップ
 const dropArea = document.getElementById('drop-area');
-dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.style.borderColor = '#4a8c60'; });
+dropArea.addEventListener('dragover',  e => { e.preventDefault(); dropArea.style.borderColor = '#4a8c60'; });
 dropArea.addEventListener('dragleave', () => { dropArea.style.borderColor = ''; });
 dropArea.addEventListener('drop', e => {
   e.preventDefault();
@@ -1498,12 +853,13 @@ dropArea.addEventListener('drop', e => {
   handleImages(e.dataTransfer.files);
 });
 
-// Service Worker 登録
+// 保存データ復元
+loadData();
+
+// Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js')
-      .then(() => console.log('SW registered'))
-      .catch(e => console.log('SW error:', e));
+    navigator.serviceWorker.register('sw.js').catch(() => {});
   });
 }
 </script>
