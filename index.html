@@ -225,11 +225,15 @@
   .preview-item { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4/3; }
   .preview-item img { width: 100%; height: 100%; object-fit: cover; }
   .preview-remove {
-    position: absolute; top: 4px; right: 4px;
-    background: rgba(0,0,0,0.6); color: #fff; border: none;
-    border-radius: 50%; width: 22px; height: 22px; cursor: pointer;
-    font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
+    position: absolute; top: 6px; right: 6px;
+    background: rgba(220,50,50,0.85); color: #fff; border: none;
+    border-radius: 50%; width: 26px; height: 26px; cursor: pointer;
+    font-size: 0.9rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    transition: background 0.15s;
   }
+  .preview-remove:hover { background: rgba(180,20,20,0.95); }
 
   /* Actions */
   .actions { display: flex; gap: 0.75rem; justify-content: flex-end; align-items: center; }
@@ -271,7 +275,8 @@
     .summary-card { border: 1px solid #ccc; }
     .pdf-title { text-align: center; font-size: 18pt; font-weight: 700; margin-bottom: 0.5rem; }
     .pdf-meta  { text-align: center; font-size: 10pt; color: #666; margin-bottom: 1rem; }
-    .preview-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    .preview-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .preview-item { aspect-ratio: 4/3; border-radius: 6px; }
     .preview-remove { display: none; }
   }
 </style>
@@ -665,7 +670,7 @@ function renderImages() {
   grid.innerHTML = images.map(img => `
     <div class="preview-item">
       <img src="${img.src}" alt="${esc(img.name)}">
-      <button class="preview-remove no-print" onclick="removeImage(${img.id})">✕</button>
+      <button class="preview-remove" onclick="removeImage(${img.id})" title="削除">✕</button>
     </div>`).join('');
 }
 
@@ -732,11 +737,14 @@ function scheduleSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+      // 画像はBase64で容量が大きいためlocalStorageには保存しない
+      // 画像は「名前を付けて保存」のJSONファイルに含まれます
+      const dataNoImages = { ...collectData(), images: [] };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dataNoImages));
       const t = new Date().toLocaleTimeString('ja-JP');
       document.getElementById('save-status').textContent = '✓ 自動保存済 ' + t;
     } catch(e) {
-      document.getElementById('save-status').textContent = '⚠ 保存容量超過';
+      document.getElementById('save-status').textContent = '⚠ 保存容量超過（テキストデータが多すぎます）';
     }
   }, 600);
 }
