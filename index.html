@@ -404,6 +404,50 @@
     </div>
   </div>
 
+  <!-- 報酬・代金 -->
+  <div class="card">
+    <div class="card-title">報酬・代金</div>
+    <div class="add-row no-print">
+      <div class="field" style="grid-column:1">
+        <label>日付</label>
+        <input type="date" id="income-date">
+      </div>
+      <div class="field" style="grid-column:2/5">
+        <label>項目名</label>
+        <input type="text" id="income-name" placeholder="例：デザイン制作費">
+      </div>
+      <div class="field">
+        <label>単価 (円)</label>
+        <input type="number" id="income-price" min="0" placeholder="10000" style="font-family:var(--mono);">
+      </div>
+      <div class="field">
+        <label>数量</label>
+        <input type="number" id="income-qty" min="1" value="1" style="font-family:var(--mono);">
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="btn-add" onclick="addIncome()" title="追加">＋</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:110px">日付</th>
+            <th>項目名</th>
+            <th style="width:90px;text-align:right">単価</th>
+            <th style="width:60px;text-align:right">数量</th>
+            <th style="width:110px;text-align:right">小計</th>
+            <th class="no-print" style="width:40px"></th>
+          </tr>
+        </thead>
+        <tbody id="income-body">
+          <tr id="income-empty-row"><td colspan="6" class="empty-state">報酬・代金がありません。上のフォームから追加してください。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
   <!-- 集計・時給計算 -->
   <div class="card">
     <div class="card-title">集計 &amp; 時給計算</div>
@@ -418,7 +462,7 @@
         <div class="summary-value" id="stat-hours">0.00</div>
         <div class="summary-unit">時間　<span id="stat-hours-hhmm" style="font-family:var(--mono);font-size:0.85rem;color:var(--accent-mid)"></span></div>
       </div>
-      <div class="summary-card">
+      <div class="summary-card green">
         <div class="summary-label">報酬・代金合計</div>
         <div class="summary-value" id="stat-payment">—</div>
         <div class="summary-unit">円</div>
@@ -439,9 +483,8 @@
         <div class="summary-unit">円/時</div>
       </div>
     </div>
-    <div class="payment-row no-print">
-      <label>報酬・代金 (円)：</label>
-      <input type="number" id="payment-amount" placeholder="150000" min="0" oninput="calcHourly()">
+    <div style="margin-top:0.5rem;font-size:0.82rem;color:var(--text3);">※ 時給換算 ＝（報酬合計 − 経費合計）÷ 合計作業時間</div>
+    <div class="payment-row no-print" style="margin-top:1rem;">
       <span class="hourly-result" id="hourly-display">時給: — 円/時</span>
     </div>
   </div>
@@ -467,6 +510,14 @@
       <input type="file" accept=".json" style="display:none" onchange="loadFromFile(this)">
     </label>
     <button class="btn btn-outline" onclick="saveToFile()">💾 名前を付けて保存</button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <label style="font-size:0.8rem;color:var(--text2);white-space:nowrap;">PDF画像サイズ</label>
+      <select id="pdf-img-size" class="btn btn-outline" style="padding:0.5rem 0.75rem;font-size:0.8rem;cursor:pointer;">
+        <option value="large">大</option>
+        <option value="medium" selected>中</option>
+        <option value="small">小</option>
+      </select>
+    </div>
     <button class="btn btn-pdf" onclick="exportPDF()">📄 PDF出力</button>
   </div>
 
@@ -478,6 +529,7 @@
 // ─────────────────────────────────────────────
 let entries  = [];
 let expenses = [];
+let incomes  = [];
 let images   = [];
 
 // ─────────────────────────────────────────────
@@ -597,6 +649,62 @@ function renderExpenses() {
 }
 
 // ─────────────────────────────────────────────
+//  報酬・代金ログ
+// ─────────────────────────────────────────────
+function addIncome() {
+  const date  = document.getElementById('income-date').value;
+  const name  = document.getElementById('income-name').value.trim();
+  const price = parseFloat(document.getElementById('income-price').value);
+  const qty   = parseFloat(document.getElementById('income-qty').value) || 1;
+
+  if (!date || !name || isNaN(price) || price < 0) {
+    alert('日付・項目名・単価を入力してください。');
+    return;
+  }
+
+  incomes.push({ id: Date.now(), date, name, price, qty });
+  incomes.sort((a,b) => a.date.localeCompare(b.date));
+
+  document.getElementById('income-name').value  = '';
+  document.getElementById('income-price').value = '';
+  document.getElementById('income-qty').value   = '1';
+
+  renderIncomes();
+  calcHourly();
+  scheduleSave();
+}
+
+function deleteIncome(id) {
+  incomes = incomes.filter(e => e.id !== id);
+  renderIncomes();
+  calcHourly();
+  scheduleSave();
+}
+
+function renderIncomes() {
+  const tbody = document.getElementById('income-body');
+  if (incomes.length === 0) {
+    tbody.innerHTML = '<tr id="income-empty-row"><td colspan="6" class="empty-state">報酬・代金がありません。上のフォームから追加してください。</td></tr>';
+    return;
+  }
+  const total = incomes.reduce((s,e) => s + e.price * e.qty, 0);
+  tbody.innerHTML = incomes.map(e => `
+    <tr>
+      <td class="td-date">${e.date}</td>
+      <td class="td-task">${esc(e.name)}</td>
+      <td class="td-hours">${e.price.toLocaleString('ja-JP')}円</td>
+      <td class="td-hours">${e.qty}</td>
+      <td class="td-hours" style="color:var(--accent)">${(e.price*e.qty).toLocaleString('ja-JP')}円</td>
+      <td class="no-print"><button class="btn-del" onclick="deleteIncome(${e.id})">✕</button></td>
+    </tr>`).join('') +
+    `<tr style="background:var(--accent-light);font-weight:700;">
+      <td colspan="4" style="padding:0.6rem 0.75rem;font-size:0.85rem;color:var(--text2);">合計</td>
+      <td class="td-hours" style="color:var(--accent);font-size:1rem;">${total.toLocaleString('ja-JP')}円</td>
+      <td class="no-print"></td>
+    </tr>`;
+}
+
+// ─────────────────────────────────────────────
 //  集計・時給計算
 // ─────────────────────────────────────────────
 function updateStats() {
@@ -610,17 +718,17 @@ function updateStats() {
 function calcHourly() {
   const totalHours   = entries.reduce((s,e) => s + e.hours, 0);
   const totalExpense = expenses.reduce((s,e) => s + e.amount, 0);
-  const payment      = parseFloat(document.getElementById('payment-amount').value);
-  const hasPayment   = !isNaN(payment) && payment > 0;
+  const totalIncome  = incomes.reduce((s,e) => s + e.price * e.qty, 0);
+  const hasIncome    = incomes.length > 0;
 
   // 経費合計
   document.getElementById('stat-expense').textContent =
     totalExpense > 0 ? totalExpense.toLocaleString('ja-JP') : '—';
 
-  if (hasPayment) {
-    document.getElementById('stat-payment').textContent = payment.toLocaleString('ja-JP');
+  if (hasIncome) {
+    document.getElementById('stat-payment').textContent = totalIncome.toLocaleString('ja-JP');
 
-    const net = payment - totalExpense;
+    const net = totalIncome - totalExpense;
     const netEl = document.getElementById('stat-net');
     netEl.textContent = net.toLocaleString('ja-JP');
     netEl.style.color = net >= 0 ? 'var(--accent)' : 'var(--danger)';
@@ -682,6 +790,18 @@ function exportPDF() {
   const author = document.getElementById('author-name').value;
   const period = document.getElementById('period').value;
 
+  // 画像サイズ切り替え
+  const sizeVal = document.getElementById('pdf-img-size').value;
+  const sizeMap = { large: '300px', medium: '200px', small: '120px' };
+  const minSize = sizeMap[sizeVal] || '200px';
+  let styleEl = document.getElementById('pdf-img-style');
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = 'pdf-img-style';
+    document.head.appendChild(styleEl);
+  }
+  styleEl.textContent = `@media print { .preview-grid { grid-template-columns: repeat(auto-fill, minmax(${minSize}, 1fr)) !important; } }`;
+
   const tb = document.getElementById('pdf-title-block');
   const mb = document.getElementById('pdf-meta-block');
   tb.textContent = projectName;
@@ -714,6 +834,7 @@ function collectData() {
     payment:     document.getElementById('payment-amount').value,
     entries,
     expenses,
+    incomes,
     images
   };
 }
@@ -721,6 +842,7 @@ function collectData() {
 function applyData(data) {
   entries  = data.entries  || [];
   expenses = data.expenses || [];
+  incomes  = data.incomes  || [];
   images   = data.images   || [];
   if (data.projectName) document.getElementById('project-name').value  = data.projectName;
   if (data.authorName)  document.getElementById('author-name').value   = data.authorName;
@@ -729,6 +851,7 @@ function applyData(data) {
   if (data.payment)     document.getElementById('payment-amount').value = data.payment;
   renderTable();
   renderExpenses();
+  renderIncomes();
   renderImages();
   updateStats();
 }
@@ -809,6 +932,7 @@ function clearAll() {
   if (!confirm('すべてのデータをリセットしますか？\n保存データも削除されます。')) return;
   entries  = [];
   expenses = [];
+  incomes  = [];
   images   = [];
   ['project-name','author-name','period','note-project','payment-amount'].forEach(id => {
     document.getElementById(id).value = '';
@@ -817,6 +941,7 @@ function clearAll() {
   document.getElementById('save-status').textContent = '';
   renderTable();
   renderExpenses();
+  renderIncomes();
   renderImages();
   updateStats();
 }
@@ -827,6 +952,7 @@ function clearAll() {
 // 日付の初期値
 document.getElementById('entry-date').value   = today();
 document.getElementById('expense-date').value = today();
+document.getElementById('income-date').value  = today();
 
 // 作業時間プルダウン（5分刻み 0:05〜12:00）
 (function() {
