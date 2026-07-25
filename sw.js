@@ -1,4 +1,4 @@
-const CACHE_NAME = 'worktracker-v1';
+const CACHE_NAME = 'worktracker-v2';
 const ASSETS = [
   './index.html',
   './manifest.json',
