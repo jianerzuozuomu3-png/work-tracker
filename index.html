@@ -124,6 +124,15 @@ tbody td{padding:.75rem;color:var(--text);vertical-align:middle;}
 .btn-navy{background:#1a4a7a;color:#fff;}
 .btn-navy:hover{background:#123558;}
 
+.print-guide-step p {
+  font-size:.875rem;
+  color:var(--text);
+  padding:.5rem 0;
+  border-bottom:1px solid var(--border);
+  line-height:1.7;
+}
+.print-guide-step p:last-child { border-bottom:none; }
+
 /* ── Undo トースト ── */
 .undo-toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:#333;color:#fff;border-radius:24px;padding:.6rem 1.25rem;font-size:.85rem;display:none;align-items:center;gap:.75rem;box-shadow:0 4px 20px rgba(0,0,0,.3);z-index:300;white-space:nowrap;}
 .undo-toast button{background:var(--accent-light);color:var(--accent);border:none;border-radius:12px;padding:.25rem .75rem;font-size:.82rem;font-weight:700;cursor:pointer;}
@@ -200,6 +209,16 @@ tbody td{padding:.75rem;color:var(--text);vertical-align:middle;}
     <div class="ov-error" id="settings-error"></div>
     <button class="ov-btn" id="settings-save-btn">保存</button>
     <button class="ov-btn secondary" id="settings-cancel-btn">キャンセル</button>
+  </div>
+</div>
+
+<!-- 印刷手順モーダル -->
+<div class="overlay" id="print-guide-overlay" style="display:none;">
+  <div class="overlay-box" style="max-width:460px;">
+    <h2 style="margin-bottom:1rem;">🖨️ PDFとして保存する方法</h2>
+    <div id="print-guide-content"></div>
+    <button class="ov-btn" id="print-guide-ok" style="margin-top:1rem;">印刷メニューを開く</button>
+    <button class="ov-btn secondary" id="print-guide-cancel" style="margin-top:.5rem;">キャンセル</button>
   </div>
 </div>
 
@@ -783,6 +802,54 @@ function renderImages(){
 //  印刷PDF
 // ════════════════════════════════════════
 function printPDF(){
+  const ua = navigator.userAgent;
+  const isIOS     = /iPhone|iPad|iPod/.test(ua);
+  const isAndroid = /Android/.test(ua);
+  const isMac     = /Macintosh/.test(ua) && !/iPhone|iPad/.test(ua);
+  const isWin     = /Windows/.test(ua);
+
+  let guide = '';
+  if(isIOS){
+    guide = `<div class="print-guide-step">
+      <p>① 「印刷メニューを開く」をタップします。</p>
+      <p>② 印刷プレビューが開きます。プレビューのサムネイルを<strong>2本指でピンチアウト（拡大）</strong>すると、PDF保存の画面に切り替わります。</p>
+      <p>③ または、左下の共有アイコン（□↑）をタップして「ファイルに保存」または「PDFとして書き出し」を選択します。</p>
+      <p style="color:var(--text3);font-size:.82rem;">※ Safariのみ対応です。Chromeの場合は印刷後、共有→「ファイルに保存」を選んでください。</p>
+    </div>`;
+  } else if(isAndroid){
+    guide = `<div class="print-guide-step">
+      <p>① 「印刷メニューを開く」をタップします。</p>
+      <p>② 印刷ダイアログのプリンター選択欄で「PDFとして保存」を選びます。</p>
+      <p>③ 右上の「PDF」または「保存」ボタンをタップして保存先を指定します。</p>
+      <p style="color:var(--text3);font-size:.82rem;">※ 機種・ブラウザにより表示が異なる場合があります。</p>
+    </div>`;
+  } else if(isMac){
+    guide = `<div class="print-guide-step">
+      <p>① 「印刷メニューを開く」をクリックします。</p>
+      <p>② 印刷ダイアログ左下の「PDF」ボタンをクリックします。</p>
+      <p>③「PDFとして保存」を選択し、ファイル名・保存先を指定します。</p>
+    </div>`;
+  } else if(isWin){
+    guide = `<div class="print-guide-step">
+      <p>① 「印刷メニューを開く」をクリックします。</p>
+      <p>② プリンター選択欄で「Microsoft Print to PDF」を選びます。</p>
+      <p>③「印刷」ボタンをクリックして保存先を指定します。</p>
+      <p style="color:var(--text3);font-size:.82rem;">※ Chromeの場合は「送信先」→「PDFに保存」を選んでください。</p>
+    </div>`;
+  } else {
+    guide = `<div class="print-guide-step">
+      <p>① 「印刷メニューを開く」をタップ/クリックします。</p>
+      <p>② プリンターを「PDFに保存」「PDF出力」などに変更します。</p>
+      <p>③「印刷」または「保存」ボタンで保存先を指定します。</p>
+    </div>`;
+  }
+
+  $('print-guide-content').innerHTML = guide;
+  $('print-guide-overlay').style.display = 'flex';
+}
+
+function doPrint(){
+  $('print-guide-overlay').style.display = 'none';
   const name   = $('project-name').value || '作業時間レポート';
   const author = $('author-name').value;
   const period = $('period').value;
@@ -797,8 +864,10 @@ function printPDF(){
   if(author) meta += '　担当：'+author;
   if(period) meta += '　期間：'+period;
   mb.textContent = meta; mb.style.display='block';
-  window.print();
-  setTimeout(()=>{ tb.style.display='none'; mb.style.display='none'; },1200);
+  setTimeout(()=>{
+    window.print();
+    setTimeout(()=>{ tb.style.display='none'; mb.style.display='none'; },1200);
+  }, 100);
 }
 
 // ════════════════════════════════════════
@@ -989,6 +1058,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
   // PDF
   $('btn-print-pdf').addEventListener('click', printPDF);
+  $('print-guide-ok').addEventListener('click', doPrint);
+  $('print-guide-cancel').addEventListener('click', ()=>{ $('print-guide-overlay').style.display='none'; });
   $('btn-jspdf').addEventListener('click', exportJsPDF);
 
   // Undo
