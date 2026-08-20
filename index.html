@@ -558,9 +558,9 @@ function addEntry(){
 }
 
 function deleteEntry(id){
-  const item = entries.find(e=>e.id===id);
+  const item = entries.find(e=>String(e.id)===String(id));
   pushUndo(item?item.task:'作業ログ');
-  entries = entries.filter(e=>e.id!==id);
+  entries = entries.filter(e=>String(e.id)!==String(id));
   renderLog(); updateStats(); saveAll();
 }
 
@@ -593,9 +593,9 @@ function addExpense(){
 }
 
 function deleteExpense(id){
-  const item = expenses.find(e=>e.id===id);
+  const item = expenses.find(e=>String(e.id)===String(id));
   pushUndo(item?item.name:'経費');
-  expenses = expenses.filter(e=>e.id!==id);
+  expenses = expenses.filter(e=>String(e.id)!==String(id));
   renderExpenses(); updateStats(); saveAll();
 }
 
@@ -628,9 +628,9 @@ function addIncome(){
 }
 
 function deleteIncome(id){
-  const item = incomes.find(e=>e.id===id);
+  const item = incomes.find(e=>String(e.id)===String(id));
   pushUndo(item?item.name:'報酬');
-  incomes = incomes.filter(e=>e.id!==id);
+  incomes = incomes.filter(e=>String(e.id)!==String(id));
   renderIncomes(); updateStats(); saveAll();
 }
 
@@ -719,7 +719,7 @@ function handleImages(files){
 }
 
 function removeImage(id){
-  images = images.filter(img=>img.id!==id);
+  images = images.filter(img=>String(img.id)!==String(id));
   renderImages(); saveAll();
 }
 
