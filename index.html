@@ -31,16 +31,10 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:1
 .overlay-box{background:var(--surface);border-radius:16px;padding:2rem 2.5rem;width:min(380px,92vw);box-shadow:0 8px 40px rgba(0,0,0,.25);}
 .overlay-box h2{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;text-align:center;}
 .overlay-box p{font-size:.85rem;color:var(--text2);margin-bottom:1.25rem;text-align:center;}
-.ov-input{width:100%;padding:.7rem 1rem;border:1px solid var(--border);border-radius:8px;font-family:var(--mono);font-size:1.1rem;text-align:center;letter-spacing:.15em;outline:none;margin-bottom:.5rem;}
-.ov-input:focus{border-color:var(--accent-mid);}
-.ov-input.shake{animation:shake .3s;}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.ov-error{font-size:.82rem;color:var(--danger);min-height:1.2em;margin-bottom:.75rem;text-align:center;}
 .ov-btn{width:100%;padding:.7rem;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:var(--sans);font-size:.95rem;font-weight:500;cursor:pointer;margin-bottom:.5rem;}
 .ov-btn:hover{background:#244830;}
 .ov-btn.secondary{background:var(--surface);color:var(--text);border:1px solid var(--border);}
 .ov-btn.secondary:hover{background:var(--surface2);}
-.ov-link{font-size:.8rem;color:var(--text3);text-align:center;cursor:pointer;text-decoration:underline;display:block;margin-top:.5rem;}
 
 /* ── プロジェクトバー ── */
 .proj-bar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.85rem 1.25rem;margin-bottom:1.5rem;max-width:860px;margin-left:auto;margin-right:auto;}
@@ -194,37 +188,6 @@ tbody td{padding:.75rem;color:var(--text);vertical-align:middle;}
 </head>
 <body>
 
-<!-- パスワードオーバーレイ（初期非表示・JSで必要時のみ表示） -->
-<div class="overlay" id="pw-overlay" style="display:none;">
-  <div class="overlay-box">
-    <h2>🔒 作業時間トラッカー</h2>
-    <p>パスワードを入力してください</p>
-    <input class="ov-input" type="password" id="pw-input" placeholder="••••••••" maxlength="32">
-    <div class="ov-error" id="pw-error"></div>
-    <button class="ov-btn" id="pw-login-btn">ログイン</button>
-    <span class="ov-link" id="pw-skip-link">パスワードなしで使う（設定しない）</span>
-  </div>
-</div>
-
-<!-- パスワード設定モーダル（初期非表示） -->
-<div class="overlay" id="settings-overlay" style="display:none;">
-  <div class="overlay-box">
-    <h2>⚙️ パスワード設定</h2>
-    <p>空欄で保存するとパスワードが削除されます</p>
-    <div class="field" style="margin-bottom:.75rem;">
-      <label>新しいパスワード</label>
-      <input class="ov-input" type="password" id="new-pw1" placeholder="4文字以上" maxlength="32" style="margin-bottom:0;">
-    </div>
-    <div class="field" style="margin-bottom:.75rem;">
-      <label>確認（もう一度）</label>
-      <input class="ov-input" type="password" id="new-pw2" placeholder="同じパスワードを入力" maxlength="32" style="margin-bottom:0;">
-    </div>
-    <div class="ov-error" id="settings-error"></div>
-    <button class="ov-btn" id="settings-save-btn">保存</button>
-    <button class="ov-btn secondary" id="settings-cancel-btn">キャンセル</button>
-  </div>
-</div>
-
 <!-- 印刷手順モーダル -->
 <div class="overlay" id="print-guide-overlay" style="display:none;">
   <div class="overlay-box" style="max-width:460px;">
@@ -258,7 +221,6 @@ tbody td{padding:.75rem;color:var(--text);vertical-align:middle;}
   <button class="pbtn green" id="btn-new-proj">＋ 新規</button>
   <button class="pbtn" id="btn-rename-proj">✏️ 名前変更</button>
   <button class="pbtn red" id="btn-del-proj">🗑 削除</button>
-  <button class="pbtn" id="btn-settings">⚙️</button>
 </div>
 
 <div class="container">
@@ -379,8 +341,6 @@ tbody td{padding:.75rem;color:var(--text);vertical-align:middle;}
 //  定数
 // ════════════════════════════════════════
 const STORAGE_KEY = 'wt_v4';
-const PW_KEY      = 'wt_pw';
-const PW_SKIP     = 'wt_pw_skip';
 
 // ════════════════════════════════════════
 //  ユーティリティ
@@ -390,66 +350,7 @@ function today(){ return new Date().toISOString().split('T')[0]; }
 function toHHMM(h){ const m=Math.round(h*60); return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
 function esc(s){ return s?s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'):''; }
 function fmt(n){ return n.toLocaleString('ja-JP'); }
-
-// ════════════════════════════════════════
-//  パスワード
-// ════════════════════════════════════════
-function initPassword(){
-  const pw   = localStorage.getItem(PW_KEY);
-  const skip = localStorage.getItem(PW_SKIP);
-  if(pw && skip !== '1'){
-    $('pw-overlay').style.display = 'flex';
-    $('pw-input').focus();
-  }
-}
-
-function checkPW(){
-  const pw    = localStorage.getItem(PW_KEY);
-  const input = $('pw-input').value;
-  if(input === pw){
-    $('pw-overlay').style.display = 'none';
-    $('pw-error').textContent = '';
-  } else {
-    $('pw-input').classList.add('shake');
-    $('pw-error').textContent = 'パスワードが違います';
-    setTimeout(()=> $('pw-input').classList.remove('shake'), 400);
-  }
-}
-
-function skipPW(){
-  localStorage.setItem(PW_SKIP,'1');
-  localStorage.removeItem(PW_KEY);
-  $('pw-overlay').style.display = 'none';
-}
-
-function openSettings(){
-  $('new-pw1').value = '';
-  $('new-pw2').value = '';
-  $('settings-error').textContent = '';
-  $('settings-overlay').style.display = 'flex';
-  $('new-pw1').focus();
-}
-
-function closeSettings(){
-  $('settings-overlay').style.display = 'none';
-}
-
-function savePW(){
-  const p1 = $('new-pw1').value;
-  const p2 = $('new-pw2').value;
-  if(p1 !== p2){ $('settings-error').textContent='パスワードが一致しません'; return; }
-  if(p1.length > 0 && p1.length < 4){ $('settings-error').textContent='4文字以上で設定してください'; return; }
-  if(p1 === ''){
-    localStorage.removeItem(PW_KEY);
-    localStorage.setItem(PW_SKIP,'1');
-    alert('パスワードを削除しました。');
-  } else {
-    localStorage.setItem(PW_KEY, p1);
-    localStorage.removeItem(PW_SKIP);
-    alert('パスワードを設定しました。次回起動から有効になります。');
-  }
-  closeSettings();
-}
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
 
 // ════════════════════════════════════════
 //  プロジェクト管理
@@ -554,13 +455,21 @@ function saveAll(){
   if(curId && projects[curId]) projects[curId].data = collectData();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(()=>{
+    const obj = { projects, curId };
     try{
-      const obj = JSON.parse(JSON.stringify({ projects, curId }));
-      Object.values(obj.projects).forEach(p=>{ if(p.data) p.data.images=[]; });
+      // まず画像込みでそのまま保存を試みる
       localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
       $('save-status').textContent = '✓ 自動保存済 '+new Date().toLocaleTimeString('ja-JP');
     } catch(e){
-      $('save-status').textContent = '⚠ 保存容量超過';
+      // 容量超過時のみ、画像を除いて保存（画像自体はメモリ上には残る）
+      try{
+        const stripped = JSON.parse(JSON.stringify(obj));
+        Object.values(stripped.projects).forEach(p=>{ if(p.data) p.data.images=[]; });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stripped));
+        $('save-status').textContent = '⚠ 容量超過のため画像は自動保存されません（「名前を付けて保存」なら画像も保存できます）';
+      } catch(e2){
+        $('save-status').textContent = '⚠ 保存容量超過';
+      }
     }
   }, 600);
 }
@@ -642,7 +551,7 @@ function addEntry(){
   const hours = parseFloat($('entry-hours').value);
   const note  = $('entry-note').value.trim();
   if(!date||!task||isNaN(hours)||hours<=0){ alert('日付・作業内容・作業時間を入力してください。'); return; }
-  entries.push({id:Date.now(),date,task,hours,note});
+  entries.push({id:uid(),date,task,hours,note});
   entries.sort((a,b)=>a.date.localeCompare(b.date));
   $('entry-task').value=''; $('entry-hours').value=''; $('entry-note').value='';
   renderLog(); updateStats(); saveAll();
@@ -677,7 +586,7 @@ function addExpense(){
   const amount = parseFloat($('expense-amount').value);
   const note   = $('expense-note').value.trim();
   if(!date||!name||isNaN(amount)||amount<0){ alert('日付・項目名・金額を入力してください。'); return; }
-  expenses.push({id:Date.now(),date,name,amount,note});
+  expenses.push({id:uid(),date,name,amount,note});
   expenses.sort((a,b)=>a.date.localeCompare(b.date));
   $('expense-name').value=''; $('expense-amount').value=''; $('expense-note').value='';
   renderExpenses(); updateStats(); saveAll();
@@ -712,7 +621,7 @@ function addIncome(){
   const price = parseFloat($('income-price').value);
   const qty   = parseFloat($('income-qty').value)||1;
   if(!date||!name||isNaN(price)||price<0){ alert('日付・項目名・単価を入力してください。'); return; }
-  incomes.push({id:Date.now(),date,name,price,qty});
+  incomes.push({id:uid(),date,name,price,qty});
   incomes.sort((a,b)=>a.date.localeCompare(b.date));
   $('income-name').value=''; $('income-price').value=''; $('income-qty').value='1';
   renderIncomes(); updateStats(); saveAll();
@@ -766,18 +675,31 @@ function updateStats(){
     $('stat-net').style.color     = net>=0 ? 'var(--accent)' : 'var(--danger)';
     if(totalH>0){
       const h = Math.round(net/totalH);
+      const neg = h<0;
       $('stat-hourly').textContent     = fmt(h);
+      $('stat-hourly').style.color     = neg ? 'var(--danger)' : 'var(--accent)';
       $('hourly-display').textContent  = '時給: '+fmt(h)+' 円/時';
+      $('hourly-display').style.color      = neg ? 'var(--danger)' : 'var(--accent)';
+      $('hourly-display').style.background = neg ? 'var(--danger-light)' : 'var(--accent-light)';
+      $('hourly-display').style.borderColor = neg ? '#e8b4b8' : '#a8cdb5';
     } else {
       $('stat-hourly').textContent    = '—';
+      $('stat-hourly').style.color    = 'var(--accent)';
       $('hourly-display').textContent = '時給: — 円/時';
+      $('hourly-display').style.color      = 'var(--accent)';
+      $('hourly-display').style.background = 'var(--accent-light)';
+      $('hourly-display').style.borderColor = '#a8cdb5';
     }
   } else {
     $('stat-income').textContent  = '—';
     $('stat-net').textContent     = '—';
     $('stat-net').style.color     = 'var(--accent)';
     $('stat-hourly').textContent  = '—';
+    $('stat-hourly').style.color  = 'var(--accent)';
     $('hourly-display').textContent = '時給: — 円/時';
+    $('hourly-display').style.color      = 'var(--accent)';
+    $('hourly-display').style.background = 'var(--accent-light)';
+    $('hourly-display').style.borderColor = '#a8cdb5';
   }
 }
 
@@ -789,7 +711,7 @@ function handleImages(files){
     if(!file.type.startsWith('image/')) return;
     const reader = new FileReader();
     reader.onload = e=>{
-      images.push({id:Date.now()+Math.random(), src:e.target.result, name:file.name});
+      images.push({id:uid(), src:e.target.result, name:file.name});
       renderImages(); saveAll();
     };
     reader.readAsDataURL(file);
@@ -996,7 +918,7 @@ async function exportJsPDF(){
     tb.style.display='none'; mb.style.display='none';
     ps.textContent='';
 
-    const fname = name.replace(/[\/:*?"<>|]/g,'_')+'_'+new Date().toLocaleDateString('ja-JP').replace(/\//g,'-')+'.pdf';
+    const fname = name.replace(/[\\/:*?"<>|]/g,'_')+'_'+new Date().toLocaleDateString('ja-JP').replace(/\//g,'-')+'.pdf';
     doc.save(fname);
 
   }catch(err){
@@ -1015,14 +937,6 @@ async function exportJsPDF(){
 //  イベント登録（全てここでまとめて管理）
 // ════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', ()=>{
-
-  // パスワード
-  $('pw-login-btn').addEventListener('click', checkPW);
-  $('pw-skip-link').addEventListener('click', skipPW);
-  $('pw-input').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPW(); });
-  $('btn-settings').addEventListener('click', openSettings);
-  $('settings-save-btn').addEventListener('click', savePW);
-  $('settings-cancel-btn').addEventListener('click', closeSettings);
 
   // プロジェクト
   $('proj-select').addEventListener('change', e=>switchProject(e.target.value));
@@ -1044,7 +958,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   document.addEventListener('click', e=>{
     const btn = e.target.closest('.btn-del');
     if(!btn) return;
-    const id   = Number(btn.dataset.id);
+    const id   = btn.dataset.id;
     const type = btn.dataset.type;
     if(type==='entry')   deleteEntry(id);
     if(type==='expense') deleteExpense(id);
@@ -1063,7 +977,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   document.addEventListener('click', e=>{
     const btn = e.target.closest('.preview-remove');
     if(!btn) return;
-    removeImage(Number(btn.dataset.imgId));
+    removeImage(btn.dataset.imgId);
   });
 
   // 画像アップロード
@@ -1114,9 +1028,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
   }
   if(curId && projects[curId]) applyData(projects[curId].data||{});
   buildProjSelect();
-
-  // パスワード初期化
-  initPassword();
 
   // Service Worker
   if('serviceWorker' in navigator){
