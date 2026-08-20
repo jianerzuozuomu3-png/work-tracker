@@ -159,6 +159,19 @@ tbody td{padding:.75rem;color:var(--text);vertical-align:middle;}
   thead th,tbody td{padding:.5rem .4rem;}
   .proj-bar{gap:.4rem;}
   .pbtn{font-size:.75rem;padding:.35rem .6rem;}
+  .td-task,.td-note{
+    max-width:38vw;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    cursor:pointer;
+  }
+  .td-task.expanded,.td-note.expanded{
+    max-width:none;
+    white-space:normal;
+    overflow:visible;
+    word-break:break-word;
+  }
 }
 
 /* ── 印刷 ── */
@@ -1036,6 +1049,14 @@ document.addEventListener('DOMContentLoaded', ()=>{
     if(type==='entry')   deleteEntry(id);
     if(type==='expense') deleteExpense(id);
     if(type==='income')  deleteIncome(id);
+  });
+
+  // 作業内容・項目名・メモのタップで全文表示/折りたたみ（モバイルで長い文字が省略されている場合）
+  document.addEventListener('click', e=>{
+    const cell = e.target.closest('.td-task, .td-note');
+    if(!cell) return;
+    if(e.target.closest('button')) return;
+    cell.classList.toggle('expanded');
   });
 
   // 画像削除（イベント委譲）
