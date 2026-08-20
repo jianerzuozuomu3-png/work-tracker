@@ -5,11 +5,15 @@ const ASSETS = [
   'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap'
 ];
 
-// インストール時にキャッシュ
+// インストール時にキャッシュ（1件失敗しても他はキャッシュされるようにする）
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(ASSETS);
+      return Promise.all(
+        ASSETS.map(url => cache.add(url).catch(err => {
+          console.warn('[sw] cache失敗:', url, err);
+        }))
+      );
     })
   );
   self.skipWaiting();
